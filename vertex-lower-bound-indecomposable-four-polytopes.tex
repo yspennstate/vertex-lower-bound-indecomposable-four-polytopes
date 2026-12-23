@@ -1,0 +1,3218 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A vertex lower bound for indecomposable four-polytopes with decomposable two- and three-faces}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m$ denote the minimum number of vertices of a Minkowski-indecomposable four-polytope whose two- and three-dimensional faces are all Minkowski decomposable (equivalently, a Minkowski-indecomposable four-polytope with no triangular two-faces). Motivated by a problem of Pineda-Villavicencio, we prove that $24 \leq m \leq 35$. The upper bound is realized by a known $35$-vertex polytope with quadrilateral two-faces. For the lower bound, we prove that every triangle-free four-polytope with at most $23$ vertices is Minkowski decomposable by combining disjoint-facet reductions, an exclusion of graph triangles in triangle-free three-polytopes on at most $14$ vertices, support-number rank estimates, and topological obstructions via embedded projective planes in the boundary three-sphere. We also establish structural restrictions on any hypothetical $24$-vertex indecomposable candidate, bounding its largest facet by $12$ vertices and constraining the remainder configurations for base pairs $(12,8)$ and $(10,10)$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} Primary 52B11; Secondary 52B05, 52A20.\\
+\noindent\textbf{Keywords:} Minkowski decomposability, triangle-free polytopes, four-polytopes, vertex lower bounds, cubical polytopes.
+
+\section{Introduction}\label{sec:intro}
+
+A polytope is Minkowski decomposable if it is the sum of two polytopes
+and at least one summand is not a translate of a nonnegative dilate of it.
+\leavevmode\phantomsection\label{nt:m_s1}Write $m$ (denoted $n_4(\{2,3\})$ in \cite{PV}) for the minimum number of vertices of an indecomposable
+four-polytope whose two- and three-dimensional faces are decomposable.
+A polytope is called triangle-free if it has no triangular two-face.
+By \cite[Proposition~2.4]{PV}, a polygon is indecomposable precisely
+when it is a triangle, and Smilansky's theorem~\cite[Corollaries~6.8 and~6.9]{Smilansky} implies that every
+triangle-free three-polytope is decomposable. Thus the two face
+conditions defining $m$ are equivalent to requiring the four-polytope
+to be triangle-free. \leavevmode\phantomsection\label{nt:ndS_s1}Problem~1.10 of~\cite{PV} asks for the minimum vertex counts $n_d(S)$ of indecomposable $d$-polytopes whose decomposable face dimensions form an admissible set $S$; here we bound $m = n_4(\{2,3\})$, while the exact value of $m$ remains open. Related recent constructions include Folkerts's $144$-vertex indecomposable cubical four-polytope~\cite{Folkerts} and the author's companion construction~\cite{ShmaloThree} establishing admissibility of $\{3\}$ in dimensions $d\geq5$ (Problem~1.7 of~\cite{PV}).
+
+\begin{theorem}\label{thm:main}
+$24\leq m\leq35$.
+\end{theorem}
+
+Smilansky~\cite[Section~3]{SmilanskyFacets} asked whether every polytope without triangular two-faces is decomposable; $m$ is the smallest number of vertices of a four-dimensional polytope for which the answer is no.
+
+The upper bound follows from the polytope
+\leavevmode\phantomsection\label{nt:r4_s1}
+\[
+  \mathsf R_4=\left\{x\in\mathbb R^5:
+    x_i\geq0,\quad \sum_{i=1}^{5}x_i=3,\quad
+    x_i+x_j\leq2\quad(1\leq i<j\leq5)\right\}
+\]
+of \cite[Proposition~3.1 and Theorem~3.2]{PV}, which is
+indecomposable, has $35$ vertices and has quadrilateral two-faces.
+The lower bound follows from Theorem~\ref{thm:bound24}. We
+use two facts of Blind and Blind \cite{BB90,BlindReport}: every
+facet of a triangle-free polytope has a disjoint facet, and a
+triangle-free three-polytope has at least eight vertices, with equality
+only for the combinatorial cube.
+
+\section{Small facets, short cycles, and remainders}\label{sec:prelim}
+
+\begin{lemma}\label{lem:local}
+Let $F$ and $G$ be disjoint facets of a triangle-free polytope $P$.
+If a vertex $a$ of $F$ has no neighbour outside $F\cup G$, then
+it has exactly one neighbour in $G$. If every vertex lies in
+$F\cup G$, the edges between the two facets form a perfect matching.
+\end{lemma}
+
+\begin{proof}
+In any polytope the vertices outside a proper face induce a
+connected graph. In fact, perturb a linear functional minimised
+on that face so that all vertices outside the face still have higher
+values than all vertices on it and the maximum is unique. From any
+vertex outside the face there is a strictly increasing edge path
+to the maximum. An increasing edge exists at each nonmaximising
+vertex because the edge directions generate its tangent cone.
+
+The vertices of the vertex figure at $a$ that correspond to edges
+outside $F$ are the vertices outside the facet of that figure
+induced by $F$. They form a nonempty connected graph. Every one
+of those edges of $P$ leads to a vertex of $G$ by hypothesis.
+If two of the corresponding vertices of the figure are adjacent,
+the two-face of $P$ they determine at $a$ has two neighbours of
+$a$ in $G$. Its intersection with $G$ is a proper face containing
+both neighbours, hence is the edge between them. The two-face
+then has a three-edge boundary and is a triangle. The connected
+graph therefore has exactly one vertex. Interchanging the two
+facets gives the matching when they cover the vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+If the vertices of a triangle-free four-polytope $P$ are the vertices
+of two disjoint facets $F,G$ and one further vertex $v$, then
+$P$ has at least $21$ vertices.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:one_s2}Let $Q$ be the three-dimensional vertex figure at $v$ and let
+$k$ be its number of vertices. Colour the vertices of $Q$ according
+to whether the corresponding neighbours of $v$ lie in $F$ or $G$.
+An edge of $Q$ with two ends of the same colour would give a
+triangular two-face of $P$, by the intersection argument of
+Lemma~\ref{lem:local}. Thus $Q$ has a bipartite graph, so by
+\cite{BB90} it has at least eight vertices. Its graph has at least
+$3k/2$ edges by minimum degree three.
+
+Every two-face through $v$ is a polygon in which the two neighbours
+of $v$ lie in different facets. The portion of its boundary
+opposite $v$ has exactly one edge between $F$ and $G$ since each
+of the two facet intersections is one vertex or one edge.
+At least one endpoint of this crossing edge is an intermediate
+vertex of that boundary path, because otherwise the face is a
+triangle. Such an endpoint is not a neighbour of $v$ in $P$:
+an edge joining it to $v$ would be a diagonal of the two-face.
+Also, two distinct two-faces through $v$ cannot contain the same
+crossing edge. Their intersection would contain the triangle
+spanned by $v$ and the edge and hence have dimension at least two.
+By Lemma~\ref{lem:local}, each nonneighbour of $v$ distinct from
+$v$ is incident to just one crossing edge. Assigning each two-face
+through $v$ one nonneighbour endpoint therefore gives an injection.
+\leavevmode\phantomsection\label{nt:N_s2}If $N$ is the number of vertices of $P$, this proves
+$N-1-k\geq 3k/2$, and $k\geq8$ yields $N\geq21$.
+\end{proof}
+
+\begin{lemma}\label{lem:nine}
+There is no nine-vertex triangle-free three-polytope. A
+ten-vertex triangle-free three-polytope with a pentagonal face is simple.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:ne_s2}For a triangle-free three-polytope with $n$ vertices and $e$ edges,
+minimum degree three and Euler's formula give
+$3n\leq 2e\leq4n-8$. The upper bound improves to $4n-9$
+when a face has at least five sides.
+For $n=9$ this forces $e=14$ with all faces quadrilateral. The
+plane graph is bipartite since every facial cycle is even.
+Each part has degree sum $14$ and hence at most four vertices,
+a contradiction. For $n=10$ with a pentagonal face the bound is
+$30\leq 2e\leq31$. Thus $e=15$ and every degree is three.
+\end{proof}
+
+\begin{lemma}\label{lem:three-cycles}
+In a triangle-free three-polytope with at most fourteen vertices,
+the graph has no cycles of length three.
+\end{lemma}
+\begin{proof}
+A three-cycle separates the boundary sphere into two disks. Neither
+disk consists of one face, so each has interior vertices. In either
+disk let \leavevmode\phantomsection\label{nt:disk_s2}$t$ be the number of interior vertices, $b$ the number of
+edges joining them to boundary vertices, and $e_D$ the number of
+edges in the disk, including its three boundary edges.
+Three-connectivity implies $b\geq3$. If a boundary vertex has no
+interior neighbour, deleting the other two boundary vertices
+separates the interior vertices from the remaining boundary vertex.
+Euler's formula for the disk and the lower bound four on face
+length give
+\[
+  2e_D-3\geq 4(e_D-(t+3)+1),
+  \qquad e_D\leq 2t+2.
+\]
+The sum of the degrees of the interior vertices gives
+$3t\leq 2(e_D-3)-b\leq4t-5$, hence $t\geq5$.
+
+Suppose that one of the disks has exactly $t=5$ interior vertices.
+Equality in the counts forces $b=3$, $e_D=12$, six edges among the
+five interior vertices, and degree three in the full graph at every
+interior vertex. The induced graph on the five interior vertices has
+no three-cycle: a three-cycle inside this disk would enclose at most
+two interior vertices on its inner side, contradicting $t\geq5$. A
+triangle-free graph on five vertices with six edges must be the
+complete bipartite graph \leavevmode\phantomsection\label{nt:k23_s2}$K_{2,3}$: a vertex of degree four would
+have an independent neighbourhood of size four (giving only four
+edges), whereas a vertex of degree three has three mutually
+nonadjacent neighbours and forces the fifth vertex to be adjacent to
+all three to reach six edges. Because every interior vertex has
+degree three in the polytope graph, all three degree-two vertices of
+this $K_{2,3}$ require edges to the outer three-cycle. In any planar
+embedding of $K_{2,3}$, Euler's formula and the three length-two
+paths joining the two degree-three vertices show that the face
+incident with the outer three-cycle has a four-cycle boundary, which
+contains only two of the three degree-two vertices. The third
+degree-two vertex therefore cannot join the outer three-cycle without
+crossing the interior graph. Hence $t\geq6$ in each disk, and the
+two disks together with the three-cycle require at least
+$3+6+6=15$ vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:four-cycles}
+Every induced four-cycle in the graph of a triangle-free
+three-polytope on at most eleven vertices bounds a face.
+\end{lemma}
+\begin{proof}
+If the cycle is nonfacial, each of its two disks in the boundary
+sphere has interior vertices, since the cycle has no diagonals.
+In either disk let $t,b,e_D$ be as in the proof of
+Lemma~\ref{lem:three-cycles}. Three-connectivity requires at least
+three of the boundary vertices to have interior neighbours:
+otherwise deleting the at most two boundary vertices with such
+neighbours would disconnect the graph. Thus $b\geq3$. Euler's
+formula in the disk gives $2e_D-4\geq 4(e_D-(t+4)+1)$, so
+$e_D\leq2t+4$. The interior degree sum satisfies
+$3t\leq 2(e_D-4)-b\leq4t-b$, whence $t\geq3$. If $t=3$,
+equality forces $b=3$ and $e_D=10$. The three interior
+vertices must then carry three edges, which is impossible by
+Lemma~\ref{lem:three-cycles}. Thus both disks have at least
+four interior vertices, which together with their boundary
+requires at least twelve vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:singleton}
+Let $F,G$ be disjoint facets of a triangle-free four-polytope.
+If a facet $H$ has exactly one vertex $v$ outside $F\cup G$,
+then $H$ has at least thirteen vertices and one of $H\cap F$,
+$H\cap G$ is an edge.
+\end{lemma}
+\begin{proof}
+The neighbours of $v$ alternate between $F$ and $G$ around the
+polygonal vertex figure at $v$ in $H$. Two consecutive neighbours
+in the same base would determine a triangular face. Thus $v$ has
+even degree at least four in $H$ and at least two neighbours in
+each base intersection. If an intersection is an edge, its
+endpoints and $v$ give a three-cycle in $H$, so
+Lemma~\ref{lem:three-cycles} yields at least fifteen vertices (and in
+particular at least thirteen).
+
+\leavevmode\phantomsection\label{nt:rsxi_s2}Suppose both base intersections are polygons, with $r,s$ vertices.
+Then $H$ has $n=r+s+1$ vertices. Write $\xi=2e-3n$ for the sum
+of the vertex degrees in excess of three, where $e$ is the edge
+count of $H$. Euler's formula gives $n-8-\xi$ for the sum of
+the face lengths in excess of four. The two bases contribute
+$r+s-8$, so $\xi\leq1$. The degree of $v$ gives equality,
+all other vertices are simple, and the nonbase faces are
+quadrilaterals. A two-face through $v$ has one neighbour in each
+polygon. Both neighbours have degree three and use their unique
+edge out of their polygon to join $v$. Following the face boundary
+away from $v$ thus adds a further vertex in each polygon, giving
+at least five vertices. This contradiction excludes two polygons.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+Let $P$ be a triangle-free four-polytope and let $F,G$ be disjoint
+facets. Suppose all facets have at most twelve vertices, or that they
+have at most thirteen and the bases have sizes thirteen and eight,
+respectively. \leavevmode\phantomsection\label{nt:Hvw_s2}If a facet $H$ has exactly two vertices $v,w$ outside $F\cup G$,
+then $v,w$ are adjacent and simple in $H$. The two base
+intersections are a square and an edge in some order, or two
+polygons with total size eight, nine, ten or eleven. When $G$ is
+a cube, one polygon is a square and the other has at most six
+vertices for a facet on at most twelve vertices and seven for
+a facet on thirteen.
+Each of the two polygonal faces of $H$ through $[v,w]$ is a
+quadrilateral whose other two vertices lie in the same base.
+\end{lemma}
+\begin{proof}
+A polygonal face of a triangle-free three-polytope with $n\geq9$
+vertices has at most $n-5$ vertices. It has a disjoint polygonal
+face with at least four vertices by \cite{BB90,BlindReport}, so its
+size is at most $n-4$. Equality would force a matching between
+unequal sets by Lemma~\ref{lem:local}.
+
+The possibilities for the vertex count of $H$ are eight, ten,
+eleven and twelve by Lemma~\ref{lem:nine}, with thirteen also possible
+in the second case. When $H$ is a cube,
+the intersections sum to six vertices and their sizes are four and
+two. The square base and its opposite square partition the cube,
+and the latter square contains the edge base and its opposite
+edge $[v,w]$. The claim follows in this case.
+For $H$ with at least ten vertices the base intersection
+sizes sum to $|H|_0-2$, \leavevmode\phantomsection\label{nt:k0_s2}where $|H|_0$ is the vertex count of $H$.
+If one intersection has size at most two, the other has at least
+$|H|_0-4$ vertices and is a polygon. This exceeds the bound
+$|H|_0-5$ just proved. Hence both intersections are polygons in the
+remaining cases, with one a square if $G$ is a cube.
+
+Write $r,s$ for the two base sizes and $\xi$ for the sum of
+the vertex degrees in excess of three in $H$. Since
+$n=r+s+2$, the nonbase faces have total length in excess
+of four equal to $2-\xi$, by the same Euler identity as
+in Lemma~\ref{lem:singleton}. If $v,w$ are nonadjacent, both
+have even degree at least four by alternation in their
+vertex figures. Thus $\xi=2$, the base vertices are simple,
+and all nonbase faces are quadrilaterals.
+Any face through $v$ avoiding $w$ has neighbours of $v$ in
+different bases. If both are simple, each has its two base
+edges and its edge to $v$. The face must then have at least
+five vertices, by extending the boundary path away from $v$
+within both bases. Every two-face through $v$ would therefore
+contain $w$. Two distinct such faces would have a common
+edge with endpoints $v,w$, a contradiction.
+
+When $v,w$ are adjacent, suppose $v$ is nonsimple. At least
+two faces through $v$ avoid $w$, because its edge to $w$ lies in
+just two faces. If the base vertices are all simple, each
+of these faces has length at least five by the same path
+argument. This contradicts $2-\xi\leq1$. Hence there is a
+nonsimple base vertex, and $\xi\leq2$ forces exactly one,
+with $v$ of degree four and $w$ simple. Every nonbase face is
+quadrilateral. There is a face through $v$ avoiding $w$ and
+one through $w$ avoiding $v$. Each requires a nonsimple base
+neighbour of its extra vertex. Thus the unique nonsimple base
+vertex is adjacent to both $v$ and $w$. The resulting graph
+triangle in $H$ contradicts the absence of three-cycles in the graph of $H$.
+
+\leavevmode\phantomsection\label{nt:edge_s2}It remains to consider the two faces through $[v,w]$ when both
+bases are polygons. The two other neighbours at each of $v,w$
+are in different bases, by triangle-freeness of the face avoiding
+the other extra vertex. If one face at $[v,w]$ uses neighbours
+in different bases at its endpoints, both faces do. Such a face
+can be a quadrilateral only if both these base neighbours are
+nonsimple: the edge between them is additional to their two
+polygon edges and their respective edges to $v,w$. When $\xi=0$,
+both of these faces and both faces at one extra vertex avoiding
+the other have length at least five. These are four distinct
+faces, which contradicts the nonbase excess $2-\xi$. When
+$\xi=1$, the two faces through the edge each have length at least
+five, again exceeding the allowed excess. When $\xi=2$, both
+must be quadrilaterals, requiring four distinct nonsimple base
+neighbours. They are distinct because a common neighbour of
+$v,w$ gives a three-cycle, excluded for $H$.
+This again contradicts the excess bound. Thus each face through
+$[v,w]$ uses neighbours in the same base at its endpoints. Their
+base intersection is the edge between them, so the face is a
+quadrilateral.
+\end{proof}
+
+\begin{lemma}\label{lem:three-remainder}
+Let $F,G$ be disjoint facets of a triangle-free four-polytope $P$
+with at most $24$ vertices and all facets on at most twelve
+vertices, or on at most thirteen vertices with bases of sizes
+thirteen and eight. There cannot be exactly three vertices outside $F\cup G$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:S_s2}Let $S$ be the set of three vertices. The bases have at most
+$21$ vertices between them. Lemma~\ref{lem:singleton} excludes
+a facet meeting $S$ in one vertex unless the maximum facet size
+is thirteen. In that case a facet with one extra vertex would
+have an edge base and a second base of at least ten vertices.
+The polygon bound in Lemma~\ref{lem:pair} bounds such a base by
+eight vertices in $F$ and four in $G$.
+For every pair of members of $S$, a facet contains the pair
+and excludes the third: take a facet through one member avoiding
+the third, and use the exclusion of a singleton. By
+Lemma~\ref{lem:pair}, the three members are pairwise adjacent,
+each facet containing a pair is simple at those two vertices,
+and each such facet uses a ridge in $F$ or $G$. No facet with at most thirteen vertices contains all three members,
+by Lemma~\ref{lem:three-cycles}.
+
+Fix a vertex $v\in S$ and consider its three-dimensional vertex
+figure. The directions towards the other two members of $S$
+give two vertices of the figure, called its apices. Every facet
+of the figure is triangular and contains exactly one apex.
+Every other vertex belongs to a triangle through each apex:
+if all facets through that vertex contained the same apex, the
+intersection of those facets would contain both vertices.
+Consequently each remaining vertex is adjacent to both apices.
+The vertex figure at one apex within this three-polytope gives
+a cycle on all remaining vertices, with one edge for each
+triangle through the apex. Each edge of that cycle lies also in
+a triangle through the second apex, since the intersection of
+two triangles through the first cannot be an edge avoiding it.
+Thus the two apices give the same cycle. Colours determined by
+membership of the corresponding neighbours of $v$ in $F$ and
+$G$ alternate on the cycle. Indeed, adjacent directions to two
+neighbours in the same facet would give a triangular two-face.
+The cycle length is even and at least four.
+
+At one endpoint of an edge on $S$, the two-faces through
+that edge alternate by base in their cyclic order. The order
+is the cycle in the link of the corresponding apex in the
+vertex figure. The length is the degree of either apex there,
+\leavevmode\phantomsection\label{nt:ell_s2}so the three edges on $S$ have the same even length $\ell\geq4$.
+All $3\ell$ facets meeting $S$ are distinct, since none contains
+all three vertices, and each uses at least one ridge of a base.
+A triangle-free three-polytope on $n$ vertices has at most
+$n-2$ facets by Euler's formula. The two bases therefore have
+at most seventeen ridges altogether. Hence $\ell=4$.
+
+By Lemma~\ref{lem:pair}, every two-face through an edge on $S$
+is a quadrilateral joining it to a base edge. Select those
+whose base edge lies in $G$. There are two over each edge on
+$S$. At each vertex of $S$, each selected face on one incident
+edge pairs with one on the other via a common edge to $G$.
+The ordinary vertices of the figure are adjacent to both apices,
+so these pairings give a two-sheeted cover of the three-cycle.
+
+Each of the six selected faces uses a different edge in $G$.
+In fact, any two selected faces share a vertex of $S$, so if
+they shared an edge of $G$ their intersection would have
+dimension two. Follow the base edges along each component of
+the cover. This gives closed trails with distinct edges in $G$.
+A disconnected cover would give two length-three trails, impossible
+by Lemma~\ref{lem:three-cycles}. A connected cover gives a
+length-six trail. It is a simple cycle, since a repeated
+vertex splits it into two closed trails, each of length at least
+four in the simple graph of $G$.
+
+The six quadrilaterals form a M\"obius band: they are rectangles
+on the two sides of the core three-cycle, with their sides
+paired at its vertices according to the connected cover.
+Their intersections are precisely those of this band. The six
+outer vertices are distinct and the distinct edges from $S$
+to $G$ occur exactly in the paired faces. Any further
+intersection is excluded by the face intersection property.
+Cone the outer cycle to an interior point of $G$. Each ray
+from this point meets the boundary of $G$ at just one point,
+so the cone is a disk meeting the band only in the cycle.
+\leavevmode\phantomsection\label{nt:s3_s2}Their union embeds a projective plane in $\partial P\cong S^3$.
+Alexander duality \cite[Theorem~3.44]{Hatcher} identifies
+reduced zeroth integral homology of its complement with the
+\leavevmode\phantomsection\label{nt:z2_s2}second integral cohomology $\mathbb Z/2\mathbb Z$ of the embedded
+projective plane. This contradicts the freeness of reduced
+zeroth integral homology.
+\end{proof}
+
+\begin{lemma}\label{lem:red22}
+If a triangle-free four-polytope $P$ with at most $22$ vertices is
+Minkowski indecomposable, then $P$ has $22$ vertices, a largest facet
+$F$ on $10$ vertices, a disjoint cube $G$, and a facet meeting the
+four-vertex remainder $S$ outside $F\cup G$ in at least three vertices.
+\end{lemma}
+\begin{proof}
+Suppose $P$ is triangle-free, indecomposable, and has at most $22$ vertices. If
+every facet has eight vertices, all facets are cubes.
+The classification of cubical four-polytopes below $32$ vertices
+\cite[Corollary~1]{BB95} gives only the combinatorial four-cube
+below $24$ vertices. It is simple and decomposable by Shephard's
+criterion~\cite[Result~(15)]{Shephard} (see~\cite[Theorem~5]{PVUY}).
+
+Otherwise take a facet $F$ of maximum vertex count and take a
+disjoint facet $G$. There are at least ten vertices in $F$
+and eight in $G$, so the set $S$ of vertices outside $F\cup G$
+has at most four elements. If $S$ is empty, Lemma~\ref{lem:local}
+gives a unique edge out of $F$ at each of its vertices, and
+the eight or more vertices outside $F$ give decomposability
+by Shephard's criterion~\cite[Result~(15)]{Shephard} (see~\cite[Theorem~5]{PVUY}).
+
+If $S$ is nonempty, every facet has at most thirteen vertices.
+If a facet $H$ meets $S$ in just one vertex, Lemma~\ref{lem:singleton}
+forces $H$ to have thirteen vertices and one of its base
+intersections to be an edge. In this case $F$ has thirteen
+vertices, so $G$ has eight and is a cube. Every polygonal face
+of $F$ has at most nine vertices because it has a disjoint
+polygonal face with at least four. With a single extra vertex
+and an edge as one base, $H$ then has at most $1+2+9=12$
+vertices. Thus no facet meets $S$ in just one vertex.
+This rules out one extra vertex and also two, because for
+two distinct vertices there is a facet through one avoiding
+the other.
+
+If $|S|=3$, the largest facet has at most $22-8-3=11$
+vertices, so Lemma~\ref{lem:three-remainder} excludes it.
+The only remaining case with $P$ indecomposable is $|S|=4$.
+It forces exactly $22$ vertices, with $F$ on ten and $G$ on
+eight. Suppose every facet meeting $S$ contains exactly two
+members. By Lemma~\ref{lem:pair}, each such facet contains
+just one edge of the graph induced by $S$ and uses a ridge of
+one of the bases. There are at most $8+6=14$ available ridges.
+Every vertex of $S$ has at least two neighbours in $S$: if it
+had a single neighbour there, all its incident facets would
+contain that neighbour, contradicting the intersection of its
+incident facets. If the induced graph has at least five edges,
+at least $5\cdot3=15$ facets meet $S$, because each edge is in
+at least three facets. Otherwise it is a four-cycle. At each
+of its vertices, the two-apex vertex-figure argument applies
+with exactly the same alternation, so each of the four edges
+is in at least four facets. This gives at least sixteen facets,
+again exceeding fourteen. Some facet therefore meets at least
+three vertices of $S$.
+\end{proof}
+
+\section{Excluding polytopes with at most twenty-two vertices}\label{sec:atmost22}
+
+\begin{lemma}\label{lem:small-facets}
+A three-polytope without triangular two-faces on at most ten
+vertices is a cube, a pentagonal prism, or the dual of a square
+antiprism, combinatorially. In each case an induced four-cycle
+is a face.
+\end{lemma}
+\begin{proof}
+Only eight and ten vertices are possible, by the cube bound and
+Lemma~\ref{lem:nine}. A polygonal face of a ten-vertex polytope has
+at most six vertices because it has a disjoint polygonal face.
+Six is impossible: the disjoint faces would cover the vertices
+and have unequal sizes, contrary to Lemma~\ref{lem:local}. If a
+pentagon has a disjoint quadrilateral, there is exactly one
+further vertex. The two-polygon argument in the proof of
+Lemma~\ref{lem:singleton} uses only the three-polytope with those
+two bases and the further vertex, and excludes this case.
+Thus any pentagon has a disjoint pentagon, and the edges joining
+them form a perfect matching. Each side face is a quadrilateral:
+the two pentagons use all the face-length excess by Euler's
+formula. The matching therefore takes consecutive vertices
+to consecutive vertices, giving a pentagonal prism.
+
+If every face is a quadrilateral, Euler's formula gives sixteen
+edges and eight faces. The graph is bipartite. Degree sums of
+sixteen in each colour class and minimum degree three force five
+vertices per class, with degrees four, three, three, three, three
+in each. Draw the diagonals joining the vertices of the first
+colour inside all eight faces. These edges form a simple plane
+graph: a repeated diagonal would give two quadrilateral faces
+sharing two nonadjacent vertices. The degree of each vertex equals
+its degree in the original graph. The degree-four vertex is
+adjacent to all others, and deleting it leaves a four-cycle.
+In the sphere embedding of this wheel, the rim separates the
+four triangular faces incident with the hub from one quadrilateral
+face. Each face of the wheel contains exactly one vertex of
+the second colour, as the drawn diagonals separate the regions
+around those vertices. The original graph joins each wheel vertex
+to the vertices representing its incident wheel faces. This is
+the graph of the dual of a square antiprism.
+
+A four-cycle of a cube or a pentagonal prism uses two matching
+edges and corresponds to a side square, or lies in one of the
+square bases of a cube. In the wheel incidence graph a four-cycle
+uses two vertices of the wheel and two faces incident with both.
+A pair consisting of the hub and a rim vertex is in two common
+faces, the two triangles incident with their joining edge.
+Adjacent rim vertices are in their common triangle and the
+quadrilateral, and opposite rim vertices share only the
+quadrilateral. In every case with two shared faces the four-cycle
+is the quadrilateral associated with a wheel edge.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+Let $P$ be a four-polytope without triangular two-faces whose
+facets have at most ten vertices. Let $F,G$ be disjoint facets
+on ten and eight vertices, with four vertices $S$ outside
+their union. Then $S$ is the vertex set of a quadrilateral
+two-face of $P$.
+\end{lemma}
+\begin{proof}
+No facet meets $S$ in just one vertex by
+Lemma~\ref{lem:singleton}. A facet meeting it in two vertices
+contains the edge joining them and is simple at both by
+Lemma~\ref{lem:pair}. A facet meeting $S$ in three vertices is
+a cube or has ten vertices. The intersections with $F$ and $G$
+have respectively at most five and four vertices, and the
+allowable sizes are zero, one, two, four and, for $F$, five.
+In a cube the two sizes sum to five, and must be four and one
+in either order. The three vertices in $S$ lie in the square
+opposite the square base. In a ten-vertex facet the sizes sum
+to seven, so they are five and two. The facet is a pentagonal
+prism by Lemma~\ref{lem:small-facets}, and its three vertices
+in $S$ are the complement of an edge in the pentagon opposite
+its base in $F$. In both cases the three vertices induce a
+path. Its two edges lie in a common two-face of $P$, which
+consists of the path and either a single vertex of one base
+or an edge of $G$ in the pentagonal prism. At the middle
+vertex of the path, the third edge of the facet goes to the
+other base.
+
+Every vertex in the induced graph on $S$ has degree at least two.
+Indeed, for a vertex with at most one neighbour in $S$, choose
+a facet through it avoiding that neighbour, or avoiding any
+other vertex of $S$ if there is no neighbour. The facet meets
+$S$ in two or three vertices and these induce a graph without
+an isolated vertex, a contradiction. The induced graph is
+therefore a four-cycle, a complete graph missing one edge,
+or a complete graph. In the latter two cases no facet contains
+all of $S$, since a three-cycle in a facet contradicts
+Lemma~\ref{lem:three-cycles}. In the complete graph case
+no facet contains three vertices of $S$ either. Its six edges
+each lie in at least three facets, each containing one of the
+edges. Every such facet uses a ridge of one of the bases
+by Lemma~\ref{lem:pair}, and there are at most fourteen base
+ridges. This excludes the complete graph. When just one edge
+is missing, a facet at either degree-two vertex contains at
+least one of its two neighbours in $S$. This holds both for
+facets containing a pair and for facets containing an induced
+path on three vertices. It cannot contain both neighbours,
+since they are adjacent and would complete a three-cycle.
+The facet is simple at the degree-two vertex by the pair and
+triple descriptions. Thus each face of the vertex figure there
+is triangular and contains exactly one of the two directions
+towards $S$.
+As in the two-apex argument above, the other directions form
+an alternating cycle of length at least four. Thus each of
+the four edges incident with the degree-two vertices lies in
+at least four facets. The fifth edge lies in at least three.
+At most two facets contain three members of $S$. Indeed,
+each of the two possible paths prescribes a two-face, and
+these two-faces cannot coexist since they would share the
+nonadjacent endpoints of the two paths. The single possible
+two-face lies in two facets. These facets each contribute two
+edge incidences, and the others contribute one, so at least
+$4\cdot4+3-2=17$ facets meet $S$. Each uses a base ridge,
+again impossible. Hence the induced graph is a
+four-cycle.
+
+If a facet contains $S$, Lemma~\ref{lem:small-facets} implies
+that it is the vertex set of a two-face, as required. Assume
+no facet contains $S$. Call a two-face containing three
+vertices of $S$ a special face and call the middle vertex
+of its path its centre. There are at most two special faces:
+opposite centres would give two faces containing the same
+nonadjacent pair of endpoints. Two distinct two-faces
+cannot share a nonadjacent pair. Thus when there are two
+centres they are adjacent. Every special face belongs to
+exactly two facets, both meeting $S$ in three vertices.
+
+At a vertex of $S$, all facets are simple at that vertex and
+contain at least one incident edge on $S$. In the vertex figure
+call the two vertices representing those edges the apices.
+All faces are triangles containing at least one apex.
+Each ordinary vertex of the figure is adjacent to both apices:
+otherwise all facets through it contain the same apex, in
+contradiction to the intersection of those facets being just
+the ordinary vertex. If the apices are nonadjacent, the
+ordinary vertices form the same cycle in the links of both
+apices. If adjacent, they form the same path, obtained by
+removing the other apex from each link. In either case, each
+edge between ordinary vertices in one link also lies in a
+triangle through the other apex. The ordinary vertices
+alternate by base colour along the cycle or path, since
+adjacent directions to the same base would give a triangular
+two-face. In the path case the apices span the direction of
+the special face centred at the given vertex. Both endpoints
+of the path have the colour opposite to the base of the
+special face, by the description of the two facets through it.
+The path therefore has odd order, at least three, and the cycle
+even order, at least four. In both cases the apices have the
+same even degree, at least four. It follows around the
+four-cycle that every edge on $S$ lies in the same even
+number $\ell\geq4$ of facets.
+
+\leavevmode\phantomsection\label{nt:t_s3}Let $t$ be the number of special faces. The number of
+facets meeting $S$ is $4\ell-2t$, since the $2t$ facets
+meeting $S$ in three vertices each contribute two edge
+incidences. Every facet meeting $S$ uses a base ridge.
+As $t\leq2$ and there are at most fourteen base ridges,
+$\ell=4$ and $t\geq1$.
+
+At either endpoint of an edge on $S$, colour its incident
+two-faces by the base of the other neighbour at that endpoint.
+If that neighbour is also in $S$, use instead the base of
+the special face. The four two-faces around the edge alternate
+colours: in a facet with two vertices in $S$ the two ordinary
+directions have different colours, and in a facet with three
+vertices in $S$ the ordinary direction beside a special face
+has the other colour. For the latter assertion, at a centre
+this is the third edge of the facet; at the other endpoint the
+special face and the ordinary face use neighbours in different
+bases by simplicity and triangle-freeness. Thus the endpoint
+colourings of the edge figure agree everywhere or nowhere.
+They agree on any edge incident with a special face. If they
+disagree on an edge, all four facets around it must use two
+base ridges: in the cube case of Lemma~\ref{lem:pair} the two
+faces around the edge have matching endpoint colours. This
+would use at least $4\ell-2t+4\geq16$ base ridges. Hence all
+endpoint colourings agree. When there are two special faces,
+their two centres are adjacent and the faces are nonconsecutive
+in the edge figure of the shared edge, because a facet containing
+both would contain all of $S$. Thus they have the same colour.
+
+\leavevmode\phantomsection\label{nt:B_s3}Take the common colour of the special faces and write $B$
+for its base. An ordinary two-face of this colour on an edge
+of $S$ is a quadrilateral joining that edge to an edge of $B$:
+its two base neighbours are distinct and must form the edge of
+intersection with $B$. Take these quadrilaterals together with
+the special faces. Each edge on $S$ has two selected faces.
+At each vertex of $S$, a selected face on one edge of $S$
+pairs with one selected face on the other edge, either by
+following a common edge to $B$ or, at a centre, by following
+the special face itself. This is a bijection of the two faces
+on each side because each ordinary direction in the figure
+is adjacent to both apices, and the special face takes up
+one position on each side of its centre.
+
+The pairings define a two-sheeted cover of the four-cycle.
+Tracing the outer edges in $B$ along a component of that
+cover gives a closed walk: each ordinary face contributes
+one edge, and a special face covering two steps of the
+cover contributes zero edges if a square and one edge if
+a pentagon. No such walk immediately reverses an edge.
+For two consecutive contributed edges meeting across an
+edge from $S$ to $B$, equality of the contributed edges
+would make two distinct faces share an edge in $B$ and a
+vertex of $S$. Across a special square, the preceding and
+following faces are ordinary, since the endpoint sets of
+the two special paths are disjoint when there are two. These
+ordinary faces run over the two edges of $S$ complementary
+to the special path, and those edges share a vertex. Equality
+of the contributed edges would again give two distinct
+two-faces sharing an edge and a vertex outside it.
+
+If the cover has two components, each projects bijectively
+onto the four-cycle. When there is a second special face, it
+belongs to the other component, since the two special faces
+cover different positions over their common edge. A component
+with one special face then yields a closed walk of length two
+or three, impossible without an immediate reversal or a
+three-cycle. The graph of $B$ has no three-cycle by
+Lemma~\ref{lem:three-cycles}. If the cover is connected, the
+walk has length between four and seven. A repeated vertex
+would split it into two closed subwalks, each of length
+at least four by the same prohibition on loops, internal
+reversals and three-cycles. The walk is therefore a simple
+cycle.
+
+In the connected case the selected faces form a M\"obius band.
+For the cell structure, take two copies of each interval over an
+edge of $S$ and thicken them on either side of the core using
+the pairings. This is the interval bundle over the four-cycle
+with the two sides exchanged. At a special face the two
+successive cells on that side form one cell along its two
+core edges; for a special square its outer boundary arc is
+contracted to a vertex. Contracting a boundary arc in a disk
+cell to a point leaves a disk cell. These are exactly the
+quadrilateral and pentagonal cells of the selected faces.
+The simple cycle in $B$, the distinct edges from $S$ to $B$
+and the core itself give exactly the vertex and edge
+identifications of this cell structure. The face intersection
+property of $P$ then embeds the band in its boundary, meeting
+$B$ just in its boundary cycle. Coning that cycle in $B$ caps
+the band by a disk. As in the lower-bound proof, this embeds
+a projective plane in a three-sphere, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:attachments}
+Under the hypotheses of Lemma~\ref{lem:square}, the two facets
+through the square on $S$ are cubes. One joins $S$ to a square
+in $F$ and the other joins $S$ to a square in $G$. Every vertex
+of $S$ is simple in $P$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:AC_s3}Write $A,C$ for the two facets through the square on $S$.
+There is no facet meeting $S$ in three vertices, by the face
+intersection property. Every facet meeting $S$ other than
+$A,C$ and the bases contains exactly two members of $S$. For an
+edge of $S$, the two-faces other than $S$ through that edge form
+a path in its edge figure after the vertex corresponding to $S$
+is deleted. Consecutive two-faces in the path lie in a facet
+with exactly two vertices of $S$. In each such facet both
+two-faces join the edge on $S$ to two vertices in the same
+base, as follows. In the cube case of Lemma~\ref{lem:pair} the
+two-faces join it to the edge base and to an edge of the square
+base, respectively. In the ten-vertex case the two bases are
+disjoint squares. In the pentagonal prism these occupy four
+of the five columns, leaving one column, whose edge is flanked
+by squares reaching the two square bases. In the wheel incidence
+graph of Lemma~\ref{lem:small-facets}, a square is associated to
+a spoke or rim edge of the wheel. \leavevmode\phantomsection\label{nt:wheel_s3}Use indices modulo four,
+with hub $u$, rim vertices $r_i$, triangular regions $t_i$
+incident with $r_i,r_{i+1}$, and outer region $w$. The squares
+are
+\[
+ U_i=(u,t_{i-1},r_i,t_i),\qquad W_i=(w,r_i,t_i,r_{i+1}).
+\]
+Up to symmetry the disjoint squares are $U_0,W_1$. The remaining
+edge is $[r_3,t_2]$, and its two squares are $U_3,W_2$.
+They meet $U_0$ and $W_1$, respectively, in the edges opposite
+$[r_3,t_2]$. Thus along the path all two-faces have matching
+endpoint colours and these colours alternate.
+
+A facet through $S$ has either eight or ten vertices. For
+eight vertices its opposite square is partitioned by the
+two bases into one square or two disjoint edges. With two
+disjoint edges, a side square over either of the two
+edges joining those opposite edges has different endpoint
+colours, which is impossible. For ten vertices the base
+intersection sizes sum to six. The only possibilities are
+$(2,4),(4,2),(5,1)$. A pentagonal face in a pentagonal prism
+meets every square, so $(5,1)$ is impossible. In a pentagonal
+prism with a disjoint square and edge covering the complement
+of $S$, the square covers two columns and the edge covers the
+remaining column. One of the two-faces through a horizontal
+edge of $S$ then has different endpoint colours. In the wheel
+incidence graph the two disjoint square faces may be written
+$S=U_0$ and the square base $W_1$ up to symmetry. The edge
+base is $[r_3,t_2]$. The square $W_3$ through $[t_3,r_0]$
+has endpoint colours from different bases because its other
+two vertices are $r_3$ and $w$. This case is also impossible.
+Thus $A,C$ are each cubes joining $S$ to a square wholly
+in one base.
+
+Now the vertex figures at vertices of $S$ have only triangular
+faces. With apices the two directions along $S$, every triangle
+uses at least one apex and the apices are adjacent. The
+ordinary vertices again form the same path in both links.
+\leavevmode\phantomsection\label{nt:k_s3}Consequently every edge on $S$ has the same number $k$ of
+facets other than $A,C$. There is at least one such facet per
+edge. Each uses a distinct base ridge, and $A,C$ also use
+distinct base ridges. Therefore $4k+2\leq14$. Alternation of
+the colours on the path in the edge figure gives $k$ even
+if $A,C$ use the same base and odd otherwise.
+
+A pair of ordinary faces on the two edges of $S$ at a
+vertex matches along the edge from that vertex to the
+corresponding base, since the ordinary directions in the
+vertex figure are adjacent to both apices. The faces
+immediately next to $S$ in either of the cubes form one
+such cyclic sequence of four faces. If there are exactly
+two ordinary faces of one colour on each edge of $S$ and
+one sequence is in a cube through $S$, the remaining ordinary
+faces of that colour form a second cyclic sequence. Its outer
+walk in the base is a square: consecutive faces cannot use the
+same base edge, for they already meet at a vertex outside that
+base. A closed four-step walk without reversal in a simple
+graph is a cycle. The square of the second sequence is a
+face by Lemma~\ref{lem:small-facets}; it is disjoint from the
+square of the first sequence. In fact, an edge from $S$ to
+a vertex in the first square would lie in the cube through $S$
+and so be one of its four matching edges. It cannot appear
+in the second sequence. The same four-step argument gives
+a square in a base when there is just one ordinary face of that
+colour on each edge of $S$.
+
+Two further incidence facts apply to these sequences.
+A facet with just two vertices of $S$ cannot use a whole
+square of any sequence as a base ridge. It would share an
+edge of that square and an extra vertex with the ordinary
+two-face on the next edge of $S$, and so contain a third
+vertex of $S$. Also, if such a facet does not contain the
+ordinary two-face at its edge from one of the cubes through
+$S$, it avoids the entire base square of that cube. Otherwise
+its intersection with the cube would contain the edge on
+$S$ and another vertex, and would have to be the ordinary
+two-face through that edge in the cube, a contradiction.
+
+If $A,C$ use the same base, then $k=2$. The ordinary faces of
+that colour join $S$ to the two disjoint squares of $A,C$.
+The one ordinary face of the other colour on each edge
+gives a square in the other base. At most four of the eight
+facets counted by $4k$ can use a ridge in this other base:
+each of its four square edges has just one incident ridge
+other than the square, which cannot be used. In the first
+base such a facet can use a ridge only if it avoids one of the
+two disjoint squares and meets the other in an edge. A
+polygonal ridge of this kind requires both leftover vertices,
+if there are two. When there are two, they form an edge by
+the disjoint-square description in the ten-vertex case, so at
+most two facets use such ridges. When there are none there is
+no such ridge. The eight facets require more than these six
+ridges.
+
+If $A,C$ use opposite bases and $k=3$, the ordinary colours
+along the path at each edge of $S$ are $F,G,F,G$, with the
+first in $A$ and last in $C$ after naming the cubes by base.
+The two interior sequences give square faces disjoint from
+the square of the respective cube. The middle facet with
+two vertices in $S$ avoids both cube squares. It cannot
+use a ridge of $G$ since only the interior square of $G$
+remains and no whole sequence square can be used. To use a
+ridge of $F$ it must meet the interior square in an edge
+and contain the two remaining vertices of $F$. These form
+an edge and admit at most two such ridges. The four middle
+facets thus require more ridges than are available.
+
+The only possibility is opposite bases and $k=1$. The apices
+in each vertex figure therefore have degree three; their
+common path has two vertices. The vertex figure has four
+vertices and is a tetrahedron, so each vertex of $S$ is
+simple in $P$.
+\end{proof}
+
+\begin{lemma}\label{lem:exterior}
+\leavevmode\phantomsection\label{nt:ext_s3}Under the hypotheses of Lemma~\ref{lem:square}, let $C$ be the
+cube joining $S$ to the square $M$ in $G$, and let $T$ be the
+square of $G$ opposite $M$. There are two distinct squares
+$L_0,L_1$ in $F$. Each vertex of $L_0$ has one neighbour in
+$S$, each vertex of $L_1$ has one neighbour in $T$, and these
+edges are matchings. All other edges out of $F$ form a matching
+from the vertices of $F$ outside $L_0\cup L_1$ onto a subset
+of $M$. The vertices of $S$ and $T$ are simple, and a vertex
+of $M$ is nonsimple precisely when it is in this last matching,
+in which case its degree is five.
+\end{lemma}
+\begin{proof}
+The two bases $F,C$ are disjoint and leave $T$ outside.
+Lemma~\ref{lem:attachments} for $F,G$ and for $F,C$ gives
+the matchings and simplicity in $S$ and $T$. Write $L_0,L_1$
+for their respective attachment squares in $F$. If they
+coincided, that ridge would belong to $F$ and both
+attachment cubes, contrary to its incidence with just two
+facets.
+
+At a vertex of $F$, the graph of the directions leaving $F$
+in the vertex figure is connected by the face-complement
+argument in Lemma~\ref{lem:local}. A direction to $M$ is
+isolated in this graph, since $G,C$ cover all vertices outside
+$F$ and both contain $M$. Indeed, two such directions to a
+common facet would give a triangular two-face. Thus any
+vertex with a neighbour in $M$ has precisely one neighbour
+outside $F$. The vertices of $S,T$ are simple and each has
+its one known neighbour in $F$. This accounts for every
+neighbour of $F$ in $S,T$, so exactly the vertices of $F$
+outside $L_0\cup L_1$ each have one neighbour in $M$.
+
+A vertex of $M$ has its three neighbours in $G$ and one
+matched neighbour in $S$. Each direction to $F$ is adjacent
+in its vertex figure to the direction to $S$, by connectivity
+of the directions leaving $G$ and nonadjacency of directions
+going to a common facet $F$. At the simple neighbour in
+$S$, just one of the three two-faces through the matching
+edge can meet $F$, the one using the direction to $F$.
+The other two lie in $C$. Thus at most one edge to $F$ leaves
+the vertex of $M$, proving the remaining assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:support}
+\leavevmode\phantomsection\label{nt:sup_s3}For a four-polytope with $q$ facets, let $D_v$ be the space of
+dependencies among the facet normals at a vertex $v$, viewed
+as coefficient vectors on all $q$ facets by inserting zeros.
+If $\dim \sum_v D_v\leq q-6$, the polytope is decomposable.
+A vertex with a five-vertex figure has either one or two
+independent equations on the support numbers. In the first
+case it has exactly one incident edge lying in four facets,
+whose normal dependency spans $D_v$. In the second case it
+has three such edges, and the dependencies at any two of
+them span $D_v$.
+\end{lemma}
+\begin{proof}
+By \cite[Lemma~2.3]{PV}, the support-number space is the
+orthogonal complement of $\sum_v D_v$, and translations
+and scalings span a five-dimensional subspace. A larger
+dimension implies decomposability. Facet normals at a vertex
+have rank four. The facets of the vertex figure are in
+bijection with the facets through the vertex. An incident
+edge lies in as many facets as the degree of its vertex in
+the three-dimensional figure.
+
+A five-vertex three-polytope has eight or nine edges by
+minimum degree three and planarity. With eight edges it has
+five faces and just one degree-four vertex; with nine it
+has six faces and three degree-four vertices. An edge in four
+facets gives a one-dimensional dependency among its four
+normals, shared by the spaces of both endpoints of the edge.
+These normals generate the four extreme rays of the
+three-dimensional pointed normal cone of the edge. A
+transverse polygonal section shows that any three are
+independent, since three distinct extreme vertices of a
+polygon cannot be collinear. Thus the dependency is nonzero
+on all four facets. At a five-vertex figure, distinct
+degree-four vertices have distinct sets of incident facets:
+otherwise the intersection of all facets through one would
+contain the other. The dependencies for different edges
+therefore have distinct supports and are independent in pairs.
+This proves the spanning assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:atmost22}
+Every four-polytope with at most $22$ vertices and no
+triangular two-faces is Minkowski decomposable.
+\end{theorem}
+\begin{proof}
+Suppose $P$ is a triangle-free indecomposable four-polytope with at most $22$ vertices. By Lemma~\ref{lem:red22}, $P$ has $22$ vertices, a largest ten-vertex facet $F$, a disjoint cube $G$, and a facet meeting the four-vertex remainder $S$ in at least three vertices. Lemmas~\ref{lem:square} and~\ref{lem:attachments} then place $P$ in the equality configuration of Lemma~\ref{lem:exterior}.
+\leavevmode\phantomsection\label{nt:a_s3}Use the notation of Lemma~\ref{lem:exterior}, and let $a$
+be the size of the vertex intersection of $L_0$ and $L_1$.
+If $a=0$, every vertex of $F$ has one leaving edge, and
+Shephard's criterion gives decomposability. Otherwise $a=1$
+or $a=2$ by the face intersection property. Exactly $2+a$
+vertices of $M$ have degree five, the others are simple.
+In $F$, the degree in $P$ is the degree in $F$ plus one,
+with one additional edge precisely at each of the $a$
+intersection vertices. A simple vertex imposes no
+support equation. We bound the rank of the equations
+by considering the remaining vertices.
+
+If $F$ is a pentagonal prism, intersecting square faces
+share an edge, so $a=2$. In $F$ only the two endpoints
+of that edge are nonsimple in $P$, both of degree five.
+For each of these two vertices, the other is its only
+nonsimple neighbour. Hence each figure has just one degree-four
+vertex by Lemma~\ref{lem:support}, and their equations are
+shared along the edge. The four degree-five vertices of $M$
+can have edges in four facets only along their square:
+the neighbours in $S,T$ and $F$ are simple. Each has at most
+two such edges, so by Lemma~\ref{lem:support} it has exactly
+one. The four vertices pair along two edges and give at most
+two more equations. The total rank is at most three.
+
+Now let $F$ be the wheel incidence polytope with notation as
+in Lemma~\ref{lem:attachments}. The only vertices of degree
+four inside $F$ are $u,w$. If $a=1$, the two squares are in
+the same family, with opposite indices. By symmetry the
+intersection is $u$ and $w$ lies outside both. The vertex
+$u$ has degree six but all its neighbours are simple in $P$,
+so its figure has all degrees three. A three-polytope with
+six vertices of degree three has five faces by Euler's
+formula. This gives one support equation at $u$.
+The degree-five vertices other than $u$ consist of $w$ and
+three vertices in $M$. The three in $M$ induce a path in
+their square, and $w$ has a unique neighbour among them,
+its matched neighbour. Neither $u$ nor any of the simple
+vertices can be an endpoint of an edge in four facets from
+these four vertices. Indeed $u$ has only simple neighbours.
+The two ends of the path and $w$ each have at most two
+nonsimple neighbours, hence exactly one edge in four facets.
+If the middle of the path also has only one, the four vertices
+pair along two such edges, giving at most two equations.
+If the middle has three, it is joined by such edges to all
+three other vertices and its two equations span theirs.
+Either way the total rank is at most three.
+
+If $a=2$ and the two squares are in the same family, assume
+their common edge joins $u$ to some $t_i$. Within $F$ the
+only nonsimple vertices of $P$ are $u,t_i,w$, of degrees
+six, five, five. The only nonsimple neighbour of $t_i$ is
+$u$, whose only nonsimple neighbour is $t_i$. Their common edge has
+to be in four facets by Lemma~\ref{lem:support} at $t_i$.
+The six-vertex figure at $u$ would then have one degree-four
+vertex and five degree-three vertices. The odd degree sum
+excludes this case.
+
+If $a=2$ and the squares are in different families, write
+them as $U_0,W_0$ up to symmetry. The nonsimple vertices of
+$F$ in $P$ all have degree five and induce the path
+$u,t_0,r_0,w$. Their neighbours outside $F$ are simple
+because all four vertices belong to $L_0\cup L_1$. Each
+vertex of the path has at most two nonsimple neighbours,
+so it has one edge in four facets. The four support
+equations thus pair along two edges and contribute at
+most two independent equations. Each of the four vertices
+of $M$ has degree five and the neighbours outside $M$ are
+simple. As in the prism case, these supply at most two
+more equations. The total rank is at most four.
+
+Finally, a maximal ten-vertex facet has at least seven
+ridges, which belong to distinct other facets. The two
+facets $G,C$ disjoint from $F$ are distinct from those,
+so $q\geq 1+7+2=10$. The rank upper bound of four and
+Lemma~\ref{lem:support} imply decomposability in all cases.
+\end{proof}
+
+\section{Twenty-three vertices and eleven-vertex facets}\label{sec:twentythree-eleven}
+
+\begin{theorem}\label{thm:23}
+If a triangle-free four-polytope on $23$ vertices is
+indecomposable, its largest facets have ten or eleven vertices.
+Every facet disjoint from a largest facet is a cube. The
+number of vertices outside such a pair is five or four,
+respectively.
+\end{theorem}
+
+\begin{proof}
+If all facets have eight vertices they are cubes, and
+\cite[Corollary~1]{BB95} excludes a cubical four-polytope on
+$23$ vertices. Otherwise choose a largest facet $F$ and any
+disjoint facet $G$, which exists by \cite{BlindReport}.
+If the bases cover all vertices, Lemma~\ref{lem:local} and
+Shephard's criterion give decomposability. Otherwise $F$ has
+at most fourteen vertices because $G$ has at least eight and
+one vertex lies outside the two bases. Every polygonal face of
+either base has at most nine vertices: this follows from the
+bound $n-5$ in the proof of Lemma~\ref{lem:pair} for $n\geq9$,
+and the eight-vertex case is a cube. If a facet meets the
+remainder in a single vertex, Lemma~\ref{lem:singleton} gives
+an edge as one of its base intersections and at least thirteen
+vertices in total. The edge, the other base intersection and
+the extra vertex give at most $2+9+1=12$, a contradiction.
+The remainder cannot have size one or two, since distinct
+vertices can be separated by a facet incident to just one of
+them. With three remainder vertices, the largest facet has
+at most $23-8-3=12$ vertices, so
+Lemma~\ref{lem:three-remainder} excludes size three.
+Thus at least four vertices lie outside the two bases.
+Their sizes sum to at most nineteen. The largest facet has at
+least ten vertices and neither facet has nine, so $G$ has eight
+and $F$ has ten or eleven. The argument applies for every
+choice of $F,G$.
+\end{proof}
+
+\begin{lemma}\label{lem:11-graphs}
+In an eleven-vertex triangle-free three-polytope, either there
+are two pentagonal faces and one degree-four vertex, with all
+other faces quadrilateral and all other vertices simple, or
+all faces are quadrilateral. In the latter case its graph has
+bipartition classes of sizes five and six and the larger class
+consists of simple vertices.
+\end{lemma}
+\begin{proof}
+Minimum degree three and the bound $2e\leq 4n-8$ give
+$e=17$ or $e=18$. With $e=17$ the face-length excess over four
+is two. A single hexagonal face would make every face even and
+hence the graph bipartite. Then each bipartition class could
+have at most five vertices, because its degree sum is seventeen.
+Thus there are two pentagons, and the total degree excess of
+one gives the vertex degrees. With $e=18$ every face is a
+quadrilateral, so both bipartition classes have size at most
+six, and the class of size six has minimum degree three and
+degree sum eighteen.
+\end{proof}
+
+\begin{lemma}\label{lem:11-remainder}
+Let $F,G$ be disjoint facets on eleven and eight vertices of a
+triangle-free four-polytope on $23$ vertices whose largest facet
+has eleven vertices. The four vertices $S$ outside the bases
+induce a four-cycle. If the four vertices lie in a common
+facet, the four-cycle bounds a two-face of the four-polytope.
+\end{lemma}
+\begin{proof}
+Again no facet contains just one vertex of $S$. A facet meeting
+$S$ in two vertices is as in Lemma~\ref{lem:pair}. In a facet
+meeting $S$ in three vertices the base intersection sizes are
+$(4,1)$ or $(1,4)$ in a cube, $(5,2)$ in a ten-vertex facet,
+and $(4,4)$ or $(6,2)$ in an eleven-vertex facet. These follow
+by summing the two sizes to the facet size minus three. A cube
+has no polygon larger than a square, and the polygon bound in
+Lemma~\ref{lem:pair} gives at most five vertices in a ten-vertex
+facet and at most six in $F$. The case
+$(6,2)$ is excluded by Lemma~\ref{lem:11-graphs}.
+In the eight- and ten-vertex cases the same cube and pentagonal
+prism descriptions as in Lemma~\ref{lem:square} give an induced
+path on the three vertices, its two edges in a common two-face.
+The facet is simple at all three vertices.
+
+Consider an eleven-vertex facet with three vertices of $S$
+and two square bases. If one of the three vertices were
+isolated from the other two, its neighbours in the facet
+would alternate by base, so it would have even degree at least
+four. In the case of two pentagons this vertex is then the
+unique nonsimple vertex. All its neighbours are simple, so
+every incident face has length at least five by the boundary
+path argument of Lemma~\ref{lem:pair}. There are at least four
+such faces, a contradiction. In the all-quadrilateral case,
+the isolated vertex would be in the smaller bipartition class,
+so all its neighbours would again be simple. The same path
+argument contradicts the quadrilateral condition. There can
+be no three-cycle by Lemma~\ref{lem:three-cycles}, so the three
+vertices induce a path.
+
+Every endpoint of the path is simple in the facet. With all
+quadrilaterals, a nonsimple endpoint would have only simple
+neighbours, since all its neighbours lie in the larger class.
+It would lie in a face avoiding its unique incident path edge,
+whose length is at least five because both base neighbours
+are simple. In the case of two pentagons, a nonsimple endpoint
+would be the unique degree-four vertex, and the two faces
+through it avoiding its path edge would by the same argument
+be the two pentagons. The centre of the path is simple in
+this case, so there is a face using both path edges. That
+face would be a quadrilateral and its fourth vertex would be
+adjacent to both endpoints. This fourth vertex is outside
+$S$, and has its two edges in its square base in addition to
+the two edges to the path endpoints. Its degree is at least
+four, a contradiction.
+
+Every vertex of $S$ has at least two neighbours in $S$, since
+a facet through a vertex avoiding its only such neighbour,
+or avoiding any other member when it has none, meets $S$ in
+two or three vertices and gives a neighbour there. Hence the
+induced graph on $S$ is a four-cycle, a diamond, or a complete
+graph. No facet contains all of a diamond or a complete graph
+by Lemma~\ref{lem:three-cycles}. Every facet meeting the complete
+graph has just two vertices of $S$, so its six edges require
+at least eighteen base ridges by Lemma~\ref{lem:pair}, more
+than the fifteen available.
+
+In a diamond, a facet at either tip contains exactly one of
+its two neighbours in $S$ and is simple at the tip. For a
+triple this follows from the induced-path description and
+simplicity at its endpoints, because the two neighbours of a
+tip are adjacent and cannot be in the same facet with it.
+As in Lemma~\ref{lem:three-remainder}, the alternating cycle
+in each such vertex figure has length at least four. The
+four edges incident with tips therefore lie in at least four
+facets each, and the fifth edge lies in at least three facets.
+This requires at least nineteen edge--facet incidences.
+A facet meeting $S$ in two vertices accounts for one such
+incidence and uses at least one ridge of a base. A facet
+meeting $S$ in three vertices accounts for two incidences.
+If the facet has eleven vertices it uses two base ridges.
+Otherwise it contains a two-face through the three vertices.
+Only one of the two possible paths can occur in such a
+facet, since the two corresponding two-faces would share the
+nonadjacent tips. At most two facets contain that two-face.
+Thus the incidence total requires at least seventeen distinct
+base ridges, still more than the fifteen available. The diamond
+is impossible, leaving the four-cycle. If a facet contains
+all four vertices of $S$, Lemma~\ref{lem:four-cycles} makes
+the cycle a face of that facet and hence a face of $P$.
+\end{proof}
+
+\begin{lemma}\label{lem:11-triple-local}
+Suppose an eleven-vertex triangle-free three-polytope has two
+specified disjoint square faces, called bases, and the remaining
+\leavevmode\phantomsection\label{nt:c_s4}vertices induce a path $a,b,c$. Then its two-faces on the path
+edges have one of the following forms.
+\begin{enumerate}
+\item If $b$ is simple, a square or pentagon contains the whole
+path and meets just one base. The two ordinary faces, one on
+ each path edge, join their path edge to an edge in the other base.
+\item If $b$ is nonsimple, it has degree four. The directions to
+$a,c$ alternate with the two directions to the bases in its
+vertex figure. Each face through a path edge is a quadrilateral
+joining that edge to an edge in a single base. The two base
+directions at $b$ go to different bases.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The endpoints $a,c$ are simple by the endpoint argument of
+Lemma~\ref{lem:11-remainder}. Each has one neighbour in each
+base, since two neighbours from the same base would give a
+triangle in the two-face avoiding its path edge. The maximum
+face length is five, by Lemma~\ref{lem:11-graphs}.
+
+In the all-quadrilateral case, an ordinary face on a path edge
+has matching base colours at its endpoints. A mixed square
+would require both base neighbours to be nonsimple, since each
+would have two square-base edges, its path-vertex edge and the
+crossing edge. But those neighbours, being adjacent in the mixed
+square, cannot both belong to the smaller bipartition class.
+If $b$ is nonsimple it lies in this smaller class, so its base
+neighbours are simple. Two consecutive base directions at $b$
+cannot have the same colour, by triangle-freeness, and if they
+have different colours the face has at least five vertices:
+its two simple base neighbours each extend the face along a
+base edge. In this face neither path direction occurs. Thus the
+two path directions at $b$ alternate with two base directions.
+Their colours are different by the matching property on either
+path edge and the distinct colours at its simple endpoint.
+
+In the case of two pentagons, suppose first that $b$ is the
+unique nonsimple vertex. The faces through $a$ and $c$ avoiding
+$b$ have length at least five because their base neighbours are
+simple. These faces are distinct: a face containing $a,c$ and
+avoiding $b$ contains both base neighbours of each, and the four
+base neighbours are distinct since each has only one edge out
+of its base. So both pentagons avoid $b$. Every face through $b$
+is a square. The argument ruling out consecutive base directions
+at $b$ applies, and mixed squares are impossible when there is
+only one nonsimple vertex. This proves the second case.
+
+If $b$ is simple, the face containing the full path meets
+just one base. Otherwise, its two base neighbours of $a,c$
+would be in opposite bases. Its length of at most five would
+force an edge joining them, making both nonsimple. This is
+impossible in the two-pentagon case, and in the all-quadrilateral
+case the full-path face has only one vertex outside the path.
+If the third neighbour of $b$ has the colour opposite to that
+of the full-path face, both ordinary faces on the path edges
+have matching colours as required. Otherwise both are mixed.
+By the all-quadrilateral argument this can happen only in the
+two-pentagon case, and both mixed faces must be pentagons. \leavevmode\phantomsection\label{nt:z_s4}Let
+$z$ be the base neighbour of $b$. In each mixed pentagon, one
+of the two base neighbours of its path-edge endpoints must be
+nonsimple, since otherwise they each extend the pentagon along
+a base edge and there is no room for the crossing. If $z$ is the
+unique nonsimple vertex, it is in two distinct mixed pentagons,
+each using a crossing edge at $z$. These edges are distinct
+since the two faces already share $[b,z]$. This gives degree at
+least five at $z$, including its two base edges. If $z$ is
+simple, the base neighbour at the other endpoint is the same
+unique nonsimple vertex for both pentagons. That vertex again
+has degree at least five, with two base edges, edges to $a,c$
+and a crossing edge. Both cases contradict the degree-four
+bound. This proves the first case.
+\end{proof}
+
+\begin{lemma}\label{lem:11-remainder-face}
+Under the hypotheses of Lemma~\ref{lem:11-remainder}, the four
+vertices outside the bases form a quadrilateral two-face.
+\end{lemma}
+\begin{proof}
+The induced graph on $S$ is a four-cycle. Suppose that no facet
+contains $S$. As in Lemma~\ref{lem:square}, call a two-face
+containing three vertices of $S$ special. Its centre is the
+middle vertex of the induced path. Opposite centres are excluded
+by the intersection of their two-faces in nonadjacent vertices.
+A special two-face has a well-defined base colour and is a
+square or pentagon, by the cube and prism descriptions in
+Lemma~\ref{lem:11-remainder} and Lemma~\ref{lem:11-triple-local}.
+An ordinary two-face through an edge of $S$ is a square joining
+that edge to an edge of one base, by Lemma~\ref{lem:pair}, the
+cube and prism descriptions and Lemma~\ref{lem:11-triple-local}.
+The ordinary face thus has a well-defined base colour as well.
+
+Consider the vertex figure at a vertex of $S$. Its two apices
+represent the incident edges of $S$. All faces of the figure
+are triangles containing an apex, or quadrilaterals with the
+apices opposite each other. The quadrilaterals are the faces
+at nonsimple centres of the eleven-vertex facets, by
+Lemma~\ref{lem:11-triple-local}. Every other vertex of the
+figure is adjacent to both apices: if it is not adjacent to
+one, all faces through it contain the other, which contradicts
+the intersection of the faces through a vertex. Indeed, in
+any face of a figure containing an apex and an ordinary vertex,
+the two are adjacent. \leavevmode\phantomsection\label{nt:k2k_s4}If there are $k$ ordinary vertices, the
+edges from the apices to them form an embedded $K_{2,k}$ in
+the boundary sphere of the figure. Here $k\geq2$ by the minimum
+degree of the apices. The paths of length two between the
+apices occur in cyclic order, with consecutive paths bounding
+a quadrilateral region. Each such region is one face or is
+split by an edge between the ordinary vertices or by the edge
+between the apices. The latter edge, when present, is in just
+one region and represents the special face centred at the
+vertex of $S$. These possibilities follow because all vertices
+are already on the paths, so only a diagonal of a region can
+subdivide it.
+
+Colour the ordinary vertices by their base. In every region
+without the edge between the apices the two ordinary colours
+are distinct: for two triangles this follows from the
+nonexistence of triangular two-faces of $P$, and for a
+quadrilateral it follows from Lemma~\ref{lem:11-triple-local}.
+In the region with the apex edge the ordinary colours at both
+ends are opposite to the colour of the special face. There
+cannot be just two ordinary vertices: without the apex edge
+the apex degree would be two, and with it the same pair of
+ordinary vertices would need both equal and distinct colours
+in the two regions. Thus the two apices have the same even
+degree, at least four, whether the apex edge is absent or
+present. That degree is the number of facets containing the
+corresponding edge of $P$. Hence all four edges of $S$ have the
+same even number $\ell\geq4$ of incident facets. Their cyclic
+sequences of incident two-faces alternate by colour.
+
+Each facet meeting $S$ uses at least one base ridge. Each
+nonspecial facet with three vertices of $S$ uses two, and can
+therefore pay for both of its edge incidences without a
+reduction in the ridge count. With $t$ special faces there are
+at most $2t$ facets which can account for two incidences with
+one base ridge. The bases contain at most fifteen ridges in
+total (nine in $F$ and six in $G$), so
+$4\ell-2t\leq15$. Since $t\leq2$, it follows that $\ell=4$
+and $t\geq1$. If there are two special faces, they are
+nonconsecutive in the edge figure of their shared edge, since
+a facet containing both would contain $S$. They therefore
+have the same colour.
+
+The common colour of the special faces gives the same band
+as in the proof of Lemma~\ref{lem:square}. At each ordinary
+figure vertex its edges to the two apices are the pair of
+ordinary faces matched by their common edge to the base.
+At a special centre the special face supplies the other
+pairing. These pairings give the two-sheeted cover of the
+four-cycle used there. The outer walks cannot immediately
+reverse an edge and their base graph has no three-cycle by
+Lemma~\ref{lem:three-cycles}. Thus the cover is connected,
+its outer walk is simple, and the selected ordinary and
+special faces form a M\"obius band capped in the base. The
+same face-intersection and Alexander-duality argument gives
+a contradiction. It follows that a facet contains $S$, and
+Lemma~\ref{lem:11-remainder} then makes the square a two-face.
+\end{proof}
+
+\begin{lemma}\label{lem:11-attachments}
+Under the hypotheses of Lemma~\ref{lem:11-remainder}, the two
+facets through the remainder square are cubes attached to opposite
+bases. Every vertex of the square is simple in the four-polytope.
+\end{lemma}
+\begin{proof}
+Write $A,C$ for the two facets through the square on $S$.
+Every other facet meeting $S$ contains exactly two vertices of
+$S$, since a facet containing three would contain the square.
+At any edge of $S$, the two-faces other than $S$ form a path
+in its edge figure. Consecutive two-faces along the path belong
+to a facet containing just the endpoints of the edge from $S$.
+By Lemma~\ref{lem:pair}, these two-faces are quadrilaterals
+joining the edge of $S$ to an edge in one base, and their bases
+alternate. In particular the four side faces along $S$ in
+$A$, and likewise in $C$, are monochromatic quadrilaterals.
+
+A facet through $S$ has eight, ten or eleven vertices. At most
+one vertex of $S$ can be nonsimple in that facet. For a cube or
+pentagonal prism this is immediate. In the wheel incidence
+polytope each square contains exactly one of the two nonsimple
+vertices. For an eleven-vertex facet its base intersections have
+sizes five and two, since they sum to seven, the cube has no
+face larger than four, and the polygon-size bound of Lemma~\ref{lem:pair} and
+Lemma~\ref{lem:11-graphs} exclude faces of six or seven vertices. The pentagonal
+face implies that only one vertex of the facet is nonsimple.
+At a simple vertex of $S$ the two side faces in the facet share
+the unique edge out of $S$, so their colours agree. The remaining
+three vertices therefore force all four side faces to have the
+same colour. If there is a nonsimple vertex of $S$, it has
+degree four in the facet. Its two directions out of $S$ are
+consecutive in its polygonal figure and have the same colour.
+They would give a triangle, which is impossible. Thus the
+four matching edges out of $S$ in the facet give an outer
+closed walk of length four in one base. Consecutive faces cannot use the same outer edge, since they
+would also share a vertex of $S$. A four-step walk without an
+immediate reversal is a cycle. It is induced since
+the facet graph has no three-cycle, and bounds a face by
+Lemma~\ref{lem:four-cycles}. Thus each outer vertex has three
+known edges in a cycle of three face adjacencies, from the two
+side faces and the outer square. Its vertex figure in the
+facet is a triangle. The eight vertices consequently form a
+connected component of the facet graph, so the facet is a cube.
+
+As in Lemma~\ref{lem:attachments}, the figure at each vertex
+of $S$ has two adjacent apices whose other neighbours form the
+same path. Each edge of $S$ lies in $k$ facets other than $A,C$,
+where $k$ is constant, $1\leq k$ and $4k+2\leq15$. The two cubes
+attach to the same base if $k$ is even and to opposite bases
+if $k$ is odd. The ordinary faces of either colour pair around
+$S$ by following their matching edges out of $S$. Thus each
+sequence of four ordinary faces joins $S$ to a square in its
+base, using the nonreversal argument of Lemma~\ref{lem:attachments}
+and then Lemma~\ref{lem:four-cycles}. A sequence in addition to a
+cube sequence of that colour uses a square disjoint from the
+cube's square. As in Lemma~\ref{lem:attachments}, a facet with
+just two vertices of $S$ cannot use a whole sequence square
+as a base ridge. If it omits the ordinary face on its edge in
+one of the cubes, it avoids the entire base square of that cube.
+
+In an eleven-vertex base with two disjoint squares, let $a,b,c$
+be the path outside them, as in Lemma~\ref{lem:11-remainder}.
+A ridge that uses an edge of one square, avoids the other square,
+and is not the whole first square, must contain at least two
+vertices of the path. It cannot contain just the nonadjacent
+endpoints from the path, since a face at $a$ avoiding $b$ uses
+both bases of this three-polytope. Hence it uses a path edge.
+At most two such ridges reach either square by
+Lemma~\ref{lem:11-triple-local}. In the simple-centre case at
+most three reach the two squares in total. In the nonsimple-centre
+case the two ridges reaching a given square go over the two
+path edges and meet that square in two edges incident to the
+same vertex, the base neighbour of $b$.
+
+If the cubes attach to opposite bases with $k=3$, the middle
+facet along each edge of $S$ avoids both cube squares. It
+cannot use a ridge of the cube base, since only the interior
+sequence square remains. To use a ridge in the eleven-vertex
+base, it must meet its interior sequence square in an edge
+and avoid its cube square. The preceding bound of two such
+ridges contradicts the existence of four middle facets.
+
+Suppose both cubes attach to the same base, so $k=2$. There
+are two sequences of that colour and one sequence in the other
+base. At most four of the eight facets counted by $4k$ can
+use a ridge in the other base, one for each sequence edge.
+If the two cubes attach to the cube base, there is no usable
+ridge there since they use disjoint squares covering it, and
+a facet must avoid one square and cannot use the whole other.
+If they attach to the eleven-vertex base, the preceding path
+argument bounds the ridges available there by four, with
+equality only if $b$ is nonsimple in that base. Consequently
+each of the eight facets uses exactly one base ridge, four in
+each base. On each edge of $S$ at least one of its two facets
+uses a ridge of the eleven-vertex base because only one ridge
+other than the sequence square is available along the edge
+in the cube base. Exactly one facet per edge of $S$ therefore
+uses a ridge in the eleven-vertex base. Those four facets are
+cubes, since their base intersections are a square in that
+base and an edge in the other, and they contain two vertices
+of $S$.
+
+The two ridges in the eleven-vertex base reaching each of the
+attachment squares meet it in adjacent edges. Their four cubes
+therefore correspond to two complementary pairs of adjacent
+edges of $S$, with the pairs centred at opposite vertices of
+$S$. In each pair the two ridges intersect along the edge from $b$
+to the common endpoint of the adjacent attachment edges.
+In either cube of the pair, its square base in $F$ is opposite
+the square formed by its edge on $S$ and its edge in $G$. Its
+parallel-edge matching therefore joins $b$ to the vertex of
+$G$ corresponding to the centre of that pair on $S$. The
+centres of the two pairs give distinct neighbours of $b$ in
+$G$. However, every vertex of $S$ has exactly three ordinary
+neighbours, one in each sequence. Thus there is no edge from
+$b$ to $S$, and Lemma~\ref{lem:local} gives $b$ just one
+neighbour in $G$, a contradiction.
+
+Only $k=1$ with the cubes attached to opposite bases remains.
+The vertex figures at $S$ have two apices and two ordinary
+vertices, so they are tetrahedra.
+\end{proof}
+
+\begin{theorem}\label{thm:23-large}
+A triangle-free four-polytope on $23$ vertices with a largest
+facet on eleven vertices is Minkowski decomposable.
+\end{theorem}
+\begin{proof}
+Suppose the polytope is indecomposable. By Theorem~\ref{thm:23}
+it has a largest facet $F$ on eleven vertices and a disjoint
+cube $G$. Replace Lemma~\ref{lem:attachments} by
+Lemma~\ref{lem:11-attachments} in the proof of
+Lemma~\ref{lem:exterior}; it applies to $F,G$ and to the
+pair consisting of $F$ and the cube joining $G$ to the
+remainder square. This gives the same exterior description
+with the two distinct attachment squares $L_0,L_1$ in $F$.
+If the squares are disjoint, every vertex of $F$ has exactly one
+edge out of $F$, so the polytope is decomposable by Shephard's
+criterion. If they share an edge, the five vertices outside
+their union in $F$ would have to match into the four vertices
+of $M$, which is impossible. \leavevmode\phantomsection\label{nt:v_s4}Thus the squares share only a
+vertex $v$, nonsimple in $F$ since two faces at a simple vertex
+of a three-polytope share an edge. The four vertices of $F$
+outside the two squares match to the four vertices of $M$,
+which all have degree five. As before, the degree in the
+four-polytope is the degree in $F$ plus one, with one further
+edge at $v$, at the vertices of $F$.
+
+If $F$ has two pentagons, $v$ has degree six and is the only
+nonsimple vertex of the four-polytope in $F$. Its neighbours
+are simple, so its figure is cubic and gives one support
+number constraint. Each vertex of $M$ has only its two
+neighbours on $M$ as possible nonsimple neighbours; hence it
+has exactly one edge in four facets, by Lemma~\ref{lem:support}.
+The four constraints on $M$ pair along two edges, giving rank
+at most two. The total rank is at most three.
+
+If all faces of $F$ are quadrilaterals, nonsimple vertices of
+$F$ lie in the smaller bipartition class and are independent.
+In particular all neighbours of $v$ in the four-polytope are
+simple, so its figure is cubic. The degree of $v$ in the
+four-polytope must be even, and its degree in $F$ is four or
+six since the total degree excess in $F$ is three. If it is
+six, $v$ is alone as a nonsimple vertex in $F$, and its
+figure gives two constraints. The constraints at $M$ again
+have rank at most two, as in the two-pentagon case.
+
+If $v$ has degree four in $F$, its cubic figure gives one
+constraint. The rest of the degree excess of $F$ is either
+one degree-five vertex or two degree-four vertices. A
+remaining degree-five vertex has a six-vertex figure in the
+four-polytope. Its only possible nonsimple neighbour is its
+matched vertex in $M$. An edge to this neighbour in four
+facets would give the figure five degree-three vertices and
+one degree-four vertex, contradicting parity. So the figure
+is cubic and gives one constraint. The constraints on $M$
+again pair along its edges, giving total rank at most four.
+
+In the last case the two other nonsimple vertices in $F$
+have degree five in the four-polytope and each must have one
+edge in four facets, to its matched neighbour in $M$. These
+neighbours in $M$ then have either no or two further edges
+in four facets, along the square. Each of the other two
+vertices in $M$ has one such edge. If both matched neighbours
+have two such edges along the square, they must be adjacent
+because otherwise each other vertex of $M$ has two. Their
+four constraints together span the constraints at all four
+vertices of $M$ and at the two vertices matched to them.
+If just one matched neighbour has two such edges along the
+square, it is opposite the other, and its two equations span
+those of the other two vertices in $M$. The second matched
+neighbour and its matched vertex supply at most one further
+constraint. If neither matched neighbour has edges in four
+facets along the square, the two matching edges and the edge
+between the two other vertices of $M$ give all constraints
+outside $v$. Including the constraint at $v$, the total rank
+is at most five.
+
+There are at least eleven facets altogether: $F$ has at least
+eight ridges, and the two disjoint cubes and $F$ itself are
+additional. Lemma~\ref{lem:support} gives decomposability in
+all cases, as the rank is at most five.
+\end{proof}
+
+\section{Excluding twenty-three-vertex polytopes with ten-vertex facets}\label{sec:twentythree-ten}
+
+\begin{lemma}\label{lem:23-five}
+Let $F,G$ be disjoint facets of a triangle-free four-polytope
+on $23$ vertices, where $F$ is a largest facet on ten vertices
+and $G$ is a cube. The graph induced by the five vertices
+$S$ outside $F\cup G$ has minimum degree two and at most
+six edges. No facet contains all five vertices. The graph is a
+five-cycle, a pair of triangles sharing one vertex, a triangle
+and a four-cycle sharing one edge, or the complete bipartite
+graph with parts of sizes two and three.
+\end{lemma}
+\begin{proof}
+Each facet is a cube, a pentagonal prism or a wheel incidence
+polytope by Lemma~\ref{lem:small-facets}. In each of these models,
+a vertex off a square has at most one neighbour on it. In a
+prism this follows by looking at the two adjacent columns of
+a side square, or the opposite base in the cube. In the wheel
+incidence polytope use the notation of Lemma~\ref{lem:attachments}
+and the square $U_0$. \leavevmode\phantomsection\label{nt:U0_s5}Of the other six vertices, $w$ reaches
+$r_0$, $t_1,t_2$ reach $u$, $r_1$ reaches $t_0$, $r_3$ reaches
+$t_3$, and $r_2$ has no neighbour in $U_0$. The other squares
+are equivalent to $U_0$ by symmetry. A pentagonal face in a
+pentagonal prism also has at most one neighbour from any vertex
+outside it. For an edge or a singleton, the same bound follows
+from the absence of graph triangles in the facet. Hence a vertex
+of $S$ in any facet has at most two neighbours outside $S$ in
+that facet: at most one in either base intersection. Since
+its degree in the facet is at least three, it has a neighbour
+in $S$ in that facet. If a vertex of $S$ has only one neighbour
+in $S$, a facet through the vertex avoiding that neighbour
+contradicts this conclusion. This gives minimum degree two.
+
+Suppose a facet contains all five vertices of $S$. Its two
+base intersections have three vertices in total if it is a
+cube, or five if it has ten vertices. In the cube the intersections would be an edge and a singleton.
+The degrees of their three vertices sum to nine, and they span
+at most two edges, so at least five edges join them to $S$.
+The cube is simple, so the minimum degree in $S$ permits at
+most one such edge at each vertex of $S$. Equality would make
+$S$ a five-cycle, which is impossible in the bipartite cube.
+For the ten-vertex facet the intersections must be a square and
+a singleton, or a pentagon and the empty set. In the square and
+singleton case they span at most five edges, including at most
+one edge from the singleton to the square. Their degree sum is
+at least fifteen, so at least five edges join them to $S$. In a
+pentagonal prism, simplicity again forces $S$ to be a five-cycle.
+A pentagonal prism has a five-cycle only in one of its two
+pentagonal faces, since any other cycle using a vertical edge
+needs an even number of vertical moves and the remaining
+horizontal moves still go around the pentagon if their number
+is odd. Its complementary pentagon cannot contain a square.
+
+For the wheel incidence polytope the complement of a square
+and a singleton contains a vertex of degree at most one.
+Indeed it suffices to use $U_0$: the graph outside $U_0$
+is the induced graph on $w,t_1,t_2,r_1,r_2,r_3$. It consists
+of the paths $r_1,t_1,r_2,t_2,r_3$ and $r_1,w,r_3$ together
+with $[w,r_2]$. Removing $w$ leaves the five-vertex path;
+removing $r_2$ leaves the path $t_1,r_1,w,r_3,t_2$; removing
+$r_1$ or $r_3$ leaves $t_1$ or $t_2$ of degree one; removing
+$t_1$ or $t_2$ leaves $r_1$ or $r_3$ of degree one. This
+excludes the remaining square and singleton case. Thus a
+facet containing $S$ is a pentagonal prism joining $S$ to a
+pentagonal face of $F$, and $S$ is a face.
+
+The other facet through $S$ is also such a prism. Every
+further facet meeting $S$ has exactly two vertices there,
+since any three vertices of the pentagonal face determine
+the face inside a facet. Each of the two prisms through $S$
+and each of those further facets uses a distinct base ridge.
+At a vertex of $S$ its figure has two adjacent apices for the
+edges of $S$ and only triangular faces, each containing an
+apex. As in Lemma~\ref{lem:attachments}, the ordinary vertices
+form the same path in the two apex links. Each edge of $S$ lies
+in the same number $k$ of facets other than the two prisms.
+Their colours alternate by Lemma~\ref{lem:pair} and both
+end colours are $F$, so $k$ is positive and even. There are
+at most fourteen ridges in the bases and $5k+2\leq14$, so
+$k=2$. There is exactly one quadrilateral of colour $G$ at
+each edge of $S$. The common paths in the apex links pair
+these quadrilaterals around $S$ by their edges to $G$. They
+therefore trace a closed walk of length five in $G$, contrary
+to bipartiteness of the cube graph.
+
+Finally, each facet meeting $S$ in two or three vertices uses
+at least one base ridge. A three-vertex section is an induced
+path with its two edges in a common two-face by the cube and
+prism descriptions in Lemma~\ref{lem:square}. For each missing
+edge of the graph on $S$, at most one such two-face can use
+its endpoints, by face intersection. Consequently, if the
+\leavevmode\phantomsection\label{nt:eS_s5}remainder graph has $e_S$ edges and no facet contains four
+vertices of $S$, at least $3e_S-2(10-e_S)$ base ridges are
+needed. This exceeds fourteen for $e_S\geq7$.
+
+If the graph has nine or ten edges, every four vertices
+contain a graph triangle and so cannot be in a common facet.
+With eight edges, this is also true if the two missing edges
+have a common endpoint. If the two missing edges are disjoint,
+the only possible four-vertex section is the four-cycle on
+their endpoints. This section, when present, is a face by
+Lemma~\ref{lem:small-facets}. \leavevmode\phantomsection\label{nt:h_s5}Let $h$ be the fifth vertex,
+adjacent to all four square vertices. Every facet on an edge
+from $h$ to the square meets $S$ in exactly two vertices:
+a triple would either contain a graph triangle or contain two
+nonadjacent square vertices and hence the entire square.
+The four edges from $h$ therefore need at least twelve base
+ridges. Each of the four square edges is in at least one
+facet besides the two through the square. These four further
+facets meet $S$ in just one square edge and need four more
+base ridges, a contradiction. Thus $e_S\leq7$.
+
+Suppose the three missing edges form a triangle in the
+complement. The remaining two vertices are adjacent universal
+vertices in the graph on $S$. A four-vertex section either
+contains both universal vertices and a graph triangle, or is
+an induced claw on one universal vertex and the other three
+vertices. The claw cannot occur as a facet section. For
+a cube the complement of a claw consists of three vertices
+at distance two from the centre and its opposite vertex.
+Those four vertices also induce a claw, and cannot be a
+square or be partitioned into two edges. In a pentagonal prism
+the complement would have to partition into a square and an
+edge or a pentagon and a singleton. Removing a pentagon and a
+singleton leaves a path. Removing a square deletes two
+columns, leaving the Cartesian product of a three-vertex path
+and an edge. In this graph a claw can only be centred at one
+of the two middle-column vertices, and the other two vertices
+are nonadjacent, so cannot form the edge intersection. In the
+wheel incidence graph, after removing one square the remaining
+graph is the six-vertex graph described above. Its possible
+claw centres are $w,r_2$. For a claw at $w$ the two leftover
+vertices are $t_1,t_2$, and for a claw at $r_2$ they are
+$r_1,r_3$. Neither pair is adjacent. Thus no four vertices
+could be in a common facet. The ridge count for $e_S=7$
+excludes this complement.
+
+A three-edge graph on five vertices with maximum degree two
+is a triangle, a four-vertex path, or a three-vertex path
+and a disjoint edge, with isolated vertices as needed. The
+complement of the graph on $S$ has maximum degree two. It
+remains to exclude a four-vertex path in the complement. In
+\leavevmode\phantomsection\label{nt:abd_s5}that case the graph on $S$ consists of a path $a,b,c,d$ and a
+fifth vertex $h$ adjacent to each path vertex. The only
+triangle-free four-vertex section is the path on $a,b,c,d$.
+The ridge count forces a facet with this section. If two
+facets contain the path, their intersection is a two-face
+containing its four vertices, so it is a pentagon: a square
+could not induce a path of length three. Conversely if the
+path is cofacial in one facet, two facets contain it. A
+pentagon is the only possible two-face containing the path
+and there is at most one, by face intersection. Every triple
+in a facet contains a nonadjacent pair on that pentagon, so
+its facet would contain the pentagon as well. Hence the only
+facets meeting at least three vertices of $S$ are the two
+through the pentagon. They are pentagonal prisms, each
+using a base ridge since the opposite pentagon, partitioned
+into the two base intersections, cannot be covered by two
+edges or contain a square. Thus the seven edges require at least $21-4=17$
+ridges in this case.
+
+Suppose there is just one facet through $a,b,c,d$. It equals
+a cube or a ten-vertex facet with two base intersections of
+sizes two and four. For each middle vertex of the path that
+is simple in this facet, its two path edges belong to one
+two-face, so the corresponding missing pair is already in a
+two-face in the path facet. This uses one of the two possible
+facet incidences for a special face on that missing pair and
+prevents $h$ from appearing with that pair in any other special
+face. In the cube both middle vertices are simple, and in a
+ten-vertex facet at least one is simple: a pentagonal prism
+is simple and the four-vertex base intersection in a wheel
+incidence polytope already contains one of its two nonsimple
+vertices. Therefore the cube contributes at most three edge
+incidences without a ridge and leaves at most four triple
+facets, whereas a ten-vertex facet contributes three edge
+incidences with at least one ridge and leaves at most five
+triple facets. In both cases at least $21-7=14$ ridges are
+required, so any edge lying in more than three facets would
+make the count impossible.
+
+The possible two-faces containing $h$ and two of its four
+path neighbours use one of the pairs $a,c$, $b,d$, $a,d$.
+At least one of the first two pairs is already in a two-face
+in the path facet, as above. The other possible pairs cover
+at most three of the path vertices. In the vertex figure at
+$h$, the direction to an uncovered vertex has no adjacent
+direction to another path vertex. Around this direction the
+link cycle consists of ordinary directions to the two bases.
+These alternate in colour, since two adjacent directions to
+the same base give a triangular two-face of the four-polytope.
+All faces in this link are triangular faces of the figure
+by the two- and three-vertex section descriptions, so the
+cycle has even length at least four. Thus the edge to the
+uncovered vertex lies in at least four facets, the required
+contradiction.
+
+In the final seven-edge case, write the three missing edges
+\leavevmode\phantomsection\label{nt:e_s5}as $[a,b],[b,c],[d,e]$. Four vertices in a facet must induce
+one of the squares on $a,b,d,e$ and $c,b,d,e$; any other four
+contain a graph triangle. At least one of those squares is
+facial by the ridge count and Lemma~\ref{lem:small-facets}.
+Both cannot be facial because they would share the nonadjacent
+pair $d,e$. By symmetry take the square on $a,b,d,e$. Every
+facet through $c$ has just one edge from $c$ to $S$. Indeed,
+a facet cannot contain both $d,e$ because it would contain
+the entire square and then all five vertices of $S$. A facet
+cannot contain $c,a$ and either $d$ or $e$ because these
+triples give graph triangles. The only triple possibilities
+through $c$ are therefore $c,d,b$ and $c,e,b$, and only one
+of their special faces can occur by the nonadjacent pair
+$c,b$. Every facet through $c$ is simple there by the pair
+or path description. In its vertex figure the link of each
+direction to $S$ thus has alternating ordinary vertices of
+the two base colours, and has even length at least four.
+The three edges from $c$ to $S$ consequently require at least
+twelve distinct facets, all using base ridges. The four edges
+of the square on $a,b,d,e$ each lie in a further facet beside
+the two facets through the square. At most one square edge
+can use a further facet through $c$, since only one of the
+two paths through $c$ is represented by a special face. The
+other three edges require distinct further facets with a pair
+of vertices of $S$, using three more base ridges. This exceeds
+the fourteen available and excludes the last seven-edge case.
+
+The minimum degree gives at least five edges. With five
+edges the graph is a five-cycle. With six edges, either a
+single vertex has degree four or two vertices have degree
+three, with the others of degree two. A degree-four vertex
+leaves a matching on the other four vertices, giving two
+triangles sharing that vertex. If the two degree-three
+vertices are nonadjacent, both are adjacent to all three
+other vertices. If they are adjacent, there is exactly one
+edge on the three other vertices. The isolated vertex of
+this three-vertex subgraph meets both degree-three vertices,
+and each endpoint of the edge meets a different degree-three
+vertex. This gives a triangle and a four-cycle sharing an
+edge.
+\end{proof}
+
+\begin{lemma}\label{lem:23-five-refinements}
+Under the hypotheses of Lemma~\ref{lem:23-five}, if the graph
+on $S$ is complete bipartite with parts of sizes two and three,
+exactly one of its three four-cycles is facial. If the graph
+consists of two triangles sharing a vertex, the four tips lie
+in a unique common facet, a cube whose base intersections are
+both edges. Each of the four pairs of tips from opposite
+triangles belongs to a special face with the shared vertex.
+\end{lemma}
+\begin{proof}
+For the complete bipartite graph, the only four-vertex sections
+are a square or a claw, and the claw was excluded in the proof
+of Lemma~\ref{lem:23-five}. At most one square is facial, since
+any two share the nonadjacent pair in the smaller part. If
+none is facial, every facet meeting $S$ thus contains a pair or
+triple. At each vertex of the larger part the figure has two
+apices for its edges to $S$, and the figure is triangulated
+since all facets meeting $S$ are simple there. Every ordinary
+figure vertex is adjacent to both apices by the intersection
+argument in Lemma~\ref{lem:square}. If the apices are
+nonadjacent, the ordinary vertices form an alternating cycle,
+so each apex has even degree at least four. If the apices are
+adjacent, their other neighbours form an alternating path
+with both ends of the colour opposite to that of the special
+face. There are at least two ordinary neighbours, and the odd
+order of the path makes this at least three. Again both apices
+have degree at least four. The six edges of $S$ therefore give
+at least twenty-four edge--facet incidences. The four missing
+edges allow at most eight triple facets, each of which saves
+at most one base ridge. The required sixteen ridges exceed
+fourteen, so exactly one square is facial.
+
+In the graph of two triangles, each tip has two neighbours in
+$S$, but any facet through the tip contains exactly one of its
+two edges to $S$ because the neighbours are adjacent. The tip
+has at most one neighbour in each base intersection, so is
+simple in every facet containing it. The two-apex vertex
+figure then has nonadjacent apices and an alternating cycle
+of ordinary vertices, so every edge on $S$ belongs to at
+least four facets. A four-vertex section must consist of the
+four tips, since every other four contain a graph triangle.
+Only one facet can contain the tips, as the graph on four
+vertices in the same two-face of size at most five is a square
+or a path. A triple is a path from one tip to a tip of the
+other triangle through the common vertex. There can be at
+most eight triple facets, two for each of the four pairs.
+Counting edge--facet incidences requires at least twenty-four.
+Each triple facet saves at most one base ridge and the facet
+with all four tips, if present, contributes two incidences.
+The fourteen available ridges force all eight triple facets
+and the facet on all four tips to use its two incidences
+without a base ridge. Its two base intersections are then
+edges, so it has eight vertices and is a cube. The eight
+triple facets give all four special faces as asserted.
+\end{proof}
+
+\begin{lemma}\label{lem:23-no-bowtie}
+Under the hypotheses of Lemma~\ref{lem:23-five}, the graph on
+$S$ cannot consist of two triangles sharing a vertex.
+\end{lemma}
+\begin{proof}
+Suppose the triangles have common vertex $h$ and call the other
+four vertices tips. Two tips in the same triangle are mates.
+\leavevmode\phantomsection\label{nt:H_s5}By Lemma~\ref{lem:23-five-refinements}, the four tips lie in a
+cube $H$ whose base intersections are two edges. Also, each
+nonmate pair lies in a special two-face through $h$ and the
+two tips. There are eight distinct facets through these four
+special faces, since a facet containing two would contain
+at least four members of $S$ including $h$. No such facet
+exists.
+
+The ridge count in Lemma~\ref{lem:23-five-refinements} has
+equality: each of the six edges on $S$ is in exactly four
+facets. Indeed, any increase above twenty-four edge--facet
+incidences would require more than fourteen base ridges,
+since the eight triple facets and the four-tip cube give
+a total saving of at most ten. Each facet containing $h$
+is simple at $h$ by the pair and triple descriptions in
+Lemmas~\ref{lem:pair} and \ref{lem:square}. In the triangulated
+vertex figure at $h$, the four tip directions induce a
+four-cycle. Its edges are the special-face directions, and
+it has no diagonals since a two-face cannot contain a graph
+triangle. Those four direction vertices have degree four.
+On each side of the cycle a triangle through any cycle edge
+has an ordinary third vertex, which gives at least one
+ordinary neighbour to each of the four direction vertices
+on each side. Each has exactly two ordinary neighbours in
+total, so there is exactly one on each side. Consecutive
+directions have the same ordinary neighbour on each side,
+since the third vertex of their triangle on that side
+is a common neighbour. Thus the four directions have
+one common ordinary neighbour on either side.
+
+At the centre of any three-vertex path in a facet, the
+ordinary direction has colour opposite to the base met by
+its special face. This follows from the cube and pentagonal
+prism descriptions in Lemma~\ref{lem:square}. The two
+ordinary neighbours in the figure at $h$ therefore both
+have the same base colour, and all four special faces have
+the opposite colour. In each of the eight triple facets the
+base of the ordinary direction contains a ridge of that
+facet: it is the square base in a cube and the pentagonal
+base in a prism. Distinct facets use distinct ridges of
+that base. The cube $G$ has six ridges and the pentagonal
+prism has seven, so the ordinary directions go to $F$ and
+$F$ is the dual of a square antiprism. In particular $F$
+has no pentagon and every special face is a quadrilateral
+with a single vertex of $G$.
+
+At a tip, the two directions to $S$ are nonadjacent in
+the vertex figure, and the ordinary vertices form an
+alternating cycle as in
+Lemma~\ref{lem:23-five-refinements}. Its length is four by
+the equality in the edge--facet count. Thus the tip has
+exactly two neighbours in $G$. The two special faces at
+the tip must have different vertices in $G$, since otherwise
+their intersection contains the tip, $h$ and this vertex
+of $G$. The three vertices are noncollinear. Hence every
+neighbour of a tip in $G$ is the vertex of $G$ of a special
+face at that tip.
+
+In $H$, each tip has one neighbour among the tips, so the
+tips send eight edges to the four base vertices. The latter
+vertices each have one neighbour in their own base edge,
+so these eight edges exhaust their remaining degrees in
+the cube. In particular a vertex of $G$ in $H$ is adjacent
+there to two tips. They cannot be mates because the cube
+has no graph triangles. The two special faces using these
+two adjacencies must coincide: both contain $h$ and the
+same vertex of $G$, which are opposite vertices of a
+quadrilateral and cannot be in a common edge. Their common
+special face contains the two tips and the vertex of $G$.
+Since these three vertices are noncollinear, the intersection
+of the special face with $H$ is the entire face. It contains
+$h$, contrary to the definition of $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:23-cycle-four-section}
+Under the hypotheses of Lemma~\ref{lem:23-five}, if the graph
+on $S$ is a five-cycle, some facet contains four vertices
+of $S$.
+\end{lemma}
+\begin{proof}
+Suppose every facet meeting $S$ contains a pair or a triple.
+The triple descriptions in Lemma~\ref{lem:square} apply.
+Call a two-face special if it contains a path of two edges
+of the five-cycle. Every triple facet belongs to one such
+special face, meaning that it contains the face, and every
+special face lies in two triple facets. At most one special
+face is centred at any given vertex, since two faces through
+the same two edges must coincide. Give each special face
+the colour of the base that it meets.
+
+At a vertex of $S$, the two-apex description in the proof
+of Lemma~\ref{lem:square} applies: the vertex figure is
+triangulated, and every triangle contains an apex. If the
+apices are nonadjacent, their common ordinary neighbours
+form an alternating cycle; if they are adjacent, their
+ordinary neighbours form an alternating path whose endpoints
+have the colour opposite that of the special face. The two
+apices have the same even degree at least four in either
+case. All five edges of $S$ therefore lie in the same even
+number $\ell$ of facets. Let $t$ be the number of special
+faces. Distinct facets that meet $S$ use distinct base
+ridges. The pair and triple descriptions give
+$5\ell-2t\leq14$ and $t\leq5$, so $\ell=4$ and $t\geq3$.
+
+The four two-faces at an edge of $S$ alternate in colour.
+In a pair facet this is Lemma~\ref{lem:pair}. In a triple
+facet a path edge has the special face on one side.
+In a cube the other face is a quadrilateral reaching the
+opposite square base, and in a pentagonal prism it is a
+quadrilateral reaching the opposite pentagonal base.
+Thus every ordinary face on an edge of $S$ is a
+quadrilateral joining it to an edge in one base. If two
+special faces have adjacent centres, their positions over
+the shared edge are nonconsecutive: a facet through both
+would contain four vertices of $S$. Hence they have the
+same colour. Any four or five centres on a five-cycle
+are connected, and any three include two adjacent
+vertices. There is therefore a base $B$ whose colour is
+used by at most one special face.
+
+Select the two faces of colour $B$ over every edge of $S$.
+At a vertex of $S$, ordinary directions of colour $B$
+pair the incident selected faces along their common
+leaving edges. When there is a special face of colour
+$B$ centred at the vertex, it pairs with itself along
+its two core edges. These pairings are bijections because
+every ordinary direction is adjacent to both apices.
+They define a two-sheeted cover of the five-cycle. The
+outer walk in $B$ of a component contributes one edge
+for an ordinary face, one edge for a special pentagon
+covering two core edges, and zero edges for a special
+square covering two core edges.
+
+At any core vertex the outer vertices of its ordinary
+directions are distinct. Also two ordinary directions
+at adjacent core vertices cannot have the same outer
+vertex in $B$. Indeed, the selected faces over their
+common core edge through those directions would have
+that edge and the outer vertex in common, so they would
+be the same face. That face would have the three edges
+of a triangle. Thus boundary occurrences corresponding
+to the same or adjacent core vertices have distinct
+outer vertices.
+
+No outer walk immediately reverses an edge. When two
+successive outer edges meet at an ordinary direction,
+the corresponding faces share its core vertex, and
+coincident outer edges would force the faces to be
+equal. The only other case is across a special square.
+Its outer vertex is the neighbour of the two ends of
+the special path. The two ordinary faces before and
+after the special square each contribute an edge to
+this outer vertex. If those edges coincide, their
+other endpoint corresponds to the two vertices of
+$S$ outside the special path. These vertices are adjacent
+in the five-cycle, contradicting the distinctness just
+proved.
+
+Suppose the cover is connected. Its outer walk has length
+ten when there is no special face of colour $B$, nine with
+a special pentagon, and eight with a special square.
+A repeated outer vertex would give two closed subwalks,
+each of length at least four since there are no loops,
+immediate reversals or graph triangles in $B$. If there
+is a special face, take the subwalk that avoids its outer
+edge or its contracted arc, as applicable. Even when a
+subwalk begins or ends at the contracted arc, the complementary
+subwalks have a portion on one side without the contraction.
+The chosen subwalk then has four or five edges and projects
+to the same number of consecutive core edges. If there
+is no special face, either subwalk projects to four, five
+or six consecutive core edges. In all cases its endpoints
+project to equal or adjacent core vertices despite having
+the same outer vertex, which is impossible. The outer walk
+is therefore a simple cycle.
+
+As in the proof of Lemma~\ref{lem:square}, the selected faces
+in the connected case are the cells of a M\"obius band
+formed over the core. A special face combines two
+consecutive cells, contracting their outer arc to a
+point for a square. The simple outer cycle and the
+edges from the core to it give precisely the boundary
+identifications of the band, so the union embeds in
+$\partial P$. Capping it by coning the outer cycle within
+$B$ embeds a projective plane in $\partial P\cong S^3$,
+contrary to Alexander duality.
+
+If the cover is disconnected and one sheet contains a
+special face, its outer walk has length three or four.
+A length-three walk is impossible, so the special face
+must be a pentagon. A special pentagon occurs only in
+the pentagonal prism of the triple description and its
+colour is $G$, whose intersection with that prism is the
+edge completing the path to a pentagon. The other sheet
+then gives a length-five closed walk in the bipartite graph
+of $G$, which is impossible.
+
+It remains that the cover is disconnected and there is
+no special face of colour $B$. Both sheets give
+nonreversing length-five closed walks in $B$, hence
+pentagonal cycles. In particular $B$ is a pentagonal prism
+and the cycles are its pentagonal bases, since these are
+its only five-cycles. In a triple facet the ordinary
+faces of colour $B$ on the two path edges pair at their
+centre along the same leaving edge. Their two outer edges
+therefore belong to the same sheet and are consecutive
+edges of one pentagonal face of $B$. The triple facet
+must use that pentagonal face as its ridge in $B$: no
+other face of $B$ contains two of its edges. But the
+$2t\geq6$ triple facets would then require more than
+the two available pentagonal ridges.
+\end{proof}
+
+\begin{lemma}\label{lem:23-cycle-no-pentagon}
+Under the hypotheses of Lemma~\ref{lem:23-five}, if the graph
+on $S$ is a five-cycle then no two-face contains four vertices
+of $S$. Consequently every four-vertex section of $S$ in
+a facet belongs to exactly one facet.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Qb_s5}Suppose four vertices of the cycle lie in a two-face $Q$.
+They induce a path of length three. The face $Q$ is a
+pentagon, since a square cannot induce this path and no
+facet has a face with more than five vertices. Denote its
+fifth vertex by $b$ and \leavevmode\phantomsection\label{nt:v_s5}the fifth vertex of $S$ by $v$.
+The two facets through $Q$ are pentagonal prisms.
+In either prism the base containing $b$ meets $Q$ only
+at $b$. A face of a pentagonal prism that meets a
+pentagonal face in a single vertex contains at most one
+other vertex: a side square meets the pentagonal face
+in an edge. Thus the other base contains at least four
+vertices of the pentagon opposite $Q$. A face contained
+in that pentagon with at least four vertices equals that
+pentagon. This base must be $F$, because $G$ has no
+pentagonal face. It follows that $b$ is in $G$ and the
+two prisms use the two pentagons of $F$.
+
+A facet containing three vertices of $Q$ contains $Q$,
+by face intersection. Thus the two prisms are the only
+four-vertex sections. Every triple section not in these
+prisms includes $v$. The triple cannot have centre $v$:
+its special face would share the nonadjacent ends of the
+three-edge path with $Q$. The only other triples are
+centred at one of the two ends of that path. Let $t$ be
+the number of corresponding special faces, so $t\leq2$.
+
+At each vertex of $S$ all facets are simple and contain
+at least one of its two core directions. As in
+Lemma~\ref{lem:square}, the common ordinary vertices in the
+two apex links give an alternating cycle or path. At an
+internal vertex of the three-edge path the apices are
+adjacent by $Q$ and the ordinary path has both ends of
+colour $F$, from the two prisms. At the ends of the
+three-edge path, whenever the apices are adjacent, the
+two facets through the special face there supply the
+same colour at both ends of the ordinary path, namely
+the colour opposite that of the special face. At $v$
+the apices are nonadjacent. Thus the apices have the
+same even degree at least four everywhere, so every
+core edge is in the same even number $\ell$ of facets.
+The two prisms account for six edge--facet incidences
+using two ridges, and the $2t$ further triple facets
+each use a ridge for two incidences. The other facets
+use at least one ridge per incidence. There are thirteen
+ridges in the two bases, giving $5\ell-4-2t\leq13$.
+Therefore $\ell=4$ and $t=2$.
+
+At each edge of the three-edge path, $Q$ and the two
+ordinary faces beside it in the two prisms occupy
+three of the four positions in the edge figure. Both
+ordinary faces join the core edge to an edge of $F$.
+At either end of the three-edge path the special face
+there shares the end edge with $Q$. It occupies the
+fourth position, as no facet can contain both that
+special face and $Q$. The pair and triple descriptions
+then force its colour to be $G$, opposite that of the
+two ordinary faces next to $Q$. The fourth position at
+the middle edge of the path also has colour $G$, by the
+pair description. At the edges incident to $v$, the
+pair and triple descriptions give two quadrilaterals
+of colour $F$ per edge, as the colours alternate.
+
+The selected ordinary quadrilaterals of colour $F$
+now give a two-sheeted cover of the five-cycle with
+no special faces, by the ordinary directions in both
+apex links. The connected case is excluded by the
+simple-cycle and M\"obius-band argument in the proof of
+Lemma~\ref{lem:23-cycle-four-section}. In the disconnected
+case the two walks are pentagonal boundaries in $F$,
+as in the same proof. At the centre of either special
+face of colour $G$, each of its two facets uses two
+consecutive edges of one of these pentagons of $F$.
+It would have to use that pentagon as a ridge of $F$,
+but the two prisms through $Q$ already use both such
+ridges. This excludes $Q$. Finally, two distinct facets
+containing the same four vertices would intersect in
+a two-face containing those vertices, since three
+vertices are noncollinear. This proves uniqueness.
+\end{proof}
+
+\begin{theorem}\label{thm:23-no-five-cycle}
+Under the hypotheses of Lemma~\ref{lem:23-five}, the graph on
+$S$ cannot be a five-cycle.
+\end{theorem}
+\begin{proof}
+Suppose the graph is a five-cycle. By
+Lemmas~\ref{lem:23-cycle-four-section}
+and~\ref{lem:23-cycle-no-pentagon}, some facet contains four
+vertices of $S$, each such four-vertex subset lies in one
+facet, and none of those four-vertex paths lies in a two-face.
+In a facet containing the path, label its four vertices
+$0,1,2,3$ in path order. \leavevmode\phantomsection\label{nt:words_s5}A word in the following table records
+one face containing a path edge. The digits are its vertices
+on the path, and the letters specify the bases of its other
+vertices. The two sizes are those of the base intersections.
+In the last column an entry $i$ is a nonsimple path vertex.
+Lengths of the words give the lengths of the face boundaries.
+The path order may be reversed.
+\begin{center}
+\begin{tabular}{@{}lccc l@{}}
+\toprule
+Facet & $|F\cap H|_0$ & $|G\cap H|_0$ & Faces at the path & Nonsimple \\
+\midrule
+Cube & $2$ & $2$ & $012F,01GG,123G,23FF$ & $\varnothing$ \\
+Pentagonal prism & $2$ & $4$ & $012F,01GG,123GG,23FF$ & $\varnothing$ \\
+Pentagonal prism & $4$ & $2$ & $012FF,01GG,123G,23FF$ & $\varnothing$ \\
+Wheel incidence & $2$ & $4$ & $012F,01GG,123G,23FF$ & $\varnothing$ \\
+Wheel incidence & $2$ & $4$ & $012F,01GG,12GG,23FF,23GG$ & $2$ \\
+Wheel incidence & $4$ & $2$ & $012F,01GG,123G,23FF$ & $\varnothing$ \\
+Wheel incidence & $4$ & $2$ & $012G,01FF,12FF,23FF,23GG$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\leavevmode\phantomsection\label{nt:K0_s5}Here $|K|_0$ is the vertex count of a face $K$.
+To obtain the table, take the ordered base intersections
+from the empty set, the vertices, the edges and the polygonal
+faces of each model in Lemma~\ref{lem:small-facets}. The sizes
+sum to four in the cube or six in a ten-vertex facet, and
+the second intersection has size at most four.
+For the cube a square and the empty intersection leave
+a square, so only disjoint edges need be considered. Fix the
+first edge in one layer of the square prism, and test the
+disjoint edges in the same layer, opposite layer and between
+layers. For a pentagonal prism, a pentagon and a singleton
+leave four consecutive vertices of the opposite pentagon,
+which is excluded. For a square and edge, fix the square
+over two consecutive columns and test the remaining vertical
+edges and the horizontal edges over the remaining three
+columns. For the wheel incidence graph fix the square to
+$U_0$ in the notation of Lemma~\ref{lem:attachments}. The six
+vertices outside it are $w,t_1,t_2,r_1,r_2,r_3$, with edges
+$r_1t_1,t_1r_2,r_2t_2,t_2r_3,r_1w,r_2w,r_3w$. Deleting the
+two ends of each edge and retaining paths gives the last
+four rows, with the two choices for which base contains the
+square. In all three models, read the faces of the path
+edges from the side squares and bases of the prisms or the
+cycles $U_i,W_i$ of the wheel incidence graph.
+
+Call a face containing two consecutive edges of $S$ special
+and colour it by its base. The table and the pair and triple
+descriptions show that a special face is a quadrilateral or
+pentagon of a single colour and that all other faces on core
+edges are quadrilaterals joining a core edge to an edge of
+one base. The two faces through any given core edge in a
+facet have opposite colours. A four-vertex section in a
+cube contains two special faces. In a ten-vertex facet
+it contains at least one. In either case some special face
+in the section is a quadrilateral.
+
+At each vertex of $S$, call the two directions to its
+cycle neighbours the apices of its vertex figure. The
+table and the descriptions of pair and triple facets show
+that every face of the figure is a triangle containing
+at least one apex, or a quadrilateral with both apices
+opposite. In the latter there is one ordinary direction
+to each base, since the corresponding facet is nonsimple
+and a vertex has at most one neighbour in each base
+intersection. Every ordinary vertex of the figure is
+adjacent to both apices: its incident faces must contain
+each apex somewhere by face intersection, and within any
+such face the ordinary vertex is adjacent to that apex.
+The ordinary vertices occur in the same cycle or path
+in the two apex links. In fact, a link step from one
+ordinary vertex to another comes either from a quadrilateral
+shared by both apex links or from a triangle whose edge
+on the two ordinary vertices belongs to a triangle through
+the other apex. A second triangle through the same apex
+cannot contain that edge. If the apices are adjacent,
+delete the other apex from each link to obtain the common
+ordinary path. The faces at the apex edge are triangles.
+Their ordinary vertices are of the colour opposite to
+the special face by the face colours at the relevant path
+edges. Consecutive ordinary vertices on the common cycle
+or path have opposite colours, since they lie in a
+triangle or are the two ordinary vertices of one of
+the quadrilaterals. Thus each apex has the same even degree
+at least four, and the five core edges have the same even
+number $\ell\geq4$ of incident facets.
+
+\leavevmode\phantomsection\label{nt:j_s5}Let $t$ denote the number of special faces and $j$ the
+number of four-vertex sections. Each is at most five:
+there is at most one special face per centre and one
+facet per four-vertex subset. The $2t$ special-face
+incidences are distributed among the triple and
+four-vertex sections. Each triple section accounts
+for one special-face incidence and saves at most one
+base ridge relative to its two core-edge incidences.
+A four-vertex section in a cube saves at most three
+ridges relative to its three core-edge incidences
+and accounts for two special-face incidences. In a
+ten-vertex facet it saves at most two ridges, since it
+uses a square ridge, and accounts for at least one
+special-face incidence. A pair section uses at least
+one ridge for one core-edge incidence. Counting distinct
+base ridges therefore gives $5\ell\leq14+2t+j\leq29$,
+which forces $\ell=4$.
+
+Take the colour $B$ of a special quadrilateral from a
+four-vertex section. The two faces of colour $B$ on each
+core edge give a two-sheeted cover of the cycle, using
+common ordinary directions and the centres of special
+faces as in Lemma~\ref{lem:23-cycle-four-section}. A cell
+on this cover spans one core edge if ordinary, or two if
+special. An ordinary face or a special pentagon contributes
+one outer edge in $B$, and a special square contributes
+zero. Boundary occurrences over equal or adjacent core
+vertices have distinct outer vertices whenever both
+correspond to ordinary directions, as in that lemma.
+
+There cannot be two consecutive special squares in a
+sheet: their shared outer vertex would also occur at the
+two extreme core vertices, separated by four steps of the
+five-cycle. No outer walk immediately reverses an edge.
+Across an ordinary direction a reversal would give two
+faces sharing the outer edge and the core vertex. If two
+edge-contributing cells are separated by a special square,
+a reversal identifies their far outer endpoints. These
+occur at core positions separated by four, five or six
+steps, according as zero, one or two of the contributing
+cells are special pentagons. Again the endpoints must
+be distinct. The outer walk has no loops since each
+contributing cell meets $B$ in an edge.
+
+In a disconnected cover the sheet containing the chosen
+special square projects bijectively to the five-cycle.
+It has at most two special cells and gives a walk of
+length one, two or three. Such a closed walk without
+loops or reversals is impossible in the graph of $B$.
+In a connected cover the outer walk has length at most
+eight because the chosen square contracts two core steps.
+Any repeated vertex splits the walk into two closed
+subwalks of length at least four. Equality forces
+length eight, so there is just one special cell, which
+is the chosen square. Of the two four-edge subwalks
+one avoids its contraction, choosing the endpoint
+occurrence on that subwalk if necessary. It then spans
+four core steps, and its endpoints must be distinct
+since they project to adjacent core vertices. Thus the
+outer walk is a simple cycle. The connected cover then
+gives an embedded M\"obius band capped in $B$, as in
+Lemma~\ref{lem:23-cycle-four-section}, contradicting
+Alexander duality.
+\end{proof}
+
+\begin{lemma}\label{lem:23-triangle-square-facial}
+Under the hypotheses of Lemma~\ref{lem:23-five}, if the graph
+on $S$ is a triangle and a four-cycle sharing one edge, the
+four-cycle is a two-face.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:y_s5}Write the four-cycle in the order $x,a,b,y$ and the triangle
+as $x,y,z$. Suppose the four-cycle is nonfacial. No facet
+contains these four cycle vertices by
+Lemma~\ref{lem:small-facets}. Any other four-vertex section is
+one of the induced paths $z,y,b,a$ and $z,x,a,b$, since
+the remaining subsets contain graph triangles.
+
+First suppose one such path, say $z,y,b,a$, lies in a
+two-face. It is a pentagon, and its two incident facets
+are pentagonal prisms using the two pentagons of $F$,
+by the base-intersection argument in
+Lemma~\ref{lem:23-cycle-no-pentagon}. Each facet that
+contains three vertices of the pentagon contains the
+whole pentagon. Thus the two prisms are the only
+four-vertex sections. A triple section outside the
+prisms contains $x$. The only possible triples inducing
+paths are $y,x,a$, $z,x,a$, $x,y,b$ and $x,a,b$.
+The first two are impossible because their special
+two-faces would share two nonadjacent vertices with the
+pentagon. The latter two have the common nonadjacent
+pair $x,b$, so at most one is a special face. Thus there
+are at most two triple facets. All facets through $z$
+are simple there, since they are the prisms or pair
+or triple facets. Each contains exactly one direction
+to $S$, since the two neighbours $x,y$ of $z$ are
+adjacent. Its two-apex vertex figure has an alternating
+ordinary cycle, so both edges from $z$ lie in at least
+four facets. With at least three facets on each other edge,
+there are at least twenty edge--facet incidences. The
+two prisms save at most four base ridges and the triple
+facets save at most two relative to those incidences.
+The count requires at least fourteen ridges, exceeding
+the thirteen of the pentagonal prism $F$ and cube $G$.
+
+Hence neither path of three edges is cofacial, and each
+could be contained in at most one facet. In fact both
+paths cannot be in facets: their common vertices $z,a,b$
+include the edge $[a,b]$ and an isolated vertex $z$.
+The two facets would intersect in a two-face containing
+that edge and $z$, but no face at that edge in the
+four-vertex section table in
+Theorem~\ref{thm:23-no-five-cycle} contains that triple.
+Therefore at most one facet contains four vertices of $S$.
+
+At each of $a,b,z$ the vertex figure has two apices for
+its directions to $S$. The pair, triple and
+four-vertex section descriptions give triangular faces
+containing at least one apex, or quadrilateral faces
+with the apices opposite. The two apex links therefore
+have an alternating ordinary cycle or path, with the
+same end colour in the path case, exactly as in
+Theorem~\ref{thm:23-no-five-cycle}. Each of the five edges
+of $S$ incident to these vertices belongs to an even
+number of facets, at least four. At $[x,y]$, only pair
+and triple facets occur, so colours alternate around it
+and it too is in at least four facets. The six edges
+give at least twenty-four edge--facet incidences. There
+are at most four special faces, one for each nonadjacent
+pair in $S$. Each contributes two special-face
+incidences in the facets. The single possible
+four-vertex section adds at most one to the savings
+from these incidences, by the table and ridge count of
+Theorem~\ref{thm:23-no-five-cycle}. At least
+$24-2\cdot4-1=15$ base ridges would be needed. This
+contradiction proves that the four-cycle is facial.
+\end{proof}
+
+\begin{lemma}\label{lem:23-square-extra}
+\leavevmode\phantomsection\label{nt:Qz_s5}Under the hypotheses of Lemma~\ref{lem:23-five}, the five
+vertices of $S$ cannot consist of a quadrilateral two-face
+$Q$ and a vertex $z$ adjacent to exactly two vertices of
+$Q$ in the graph on $S$.
+\end{lemma}
+\begin{proof}
+Let $A,C$ be the two facets through $Q$. A facet containing
+three vertices of $Q$ contains all of $Q$, so no
+four-vertex section other than $Q$ is possible. Each
+facet meeting $S$ other than $A,C$ is a pair or triple
+facet. No facet through $z$ contains both neighbours of
+$z$ in $Q$: if adjacent they form a graph triangle with
+$z$, and if opposite they force the facet to contain
+$Q$. Thus every triple facet contains one edge on $Q$
+and one edge at $z$. The special face of such a triple
+is centred at a neighbour of $z$, and its endpoints
+are $z$ and a nonneighbour of $z$ in $Q$. There are at
+most two special faces, one for each of those two
+nonadjacent pairs. Let $t$ be their number.
+
+All faces at a square edge other than $Q$ itself are
+in pair or triple facets, since a two-face is in two
+facets and the two facets $A,C$ intersect only in $Q$.
+By the pair and triple descriptions they are
+monochromatic, and are either ordinary quadrilaterals
+joining the edge to an edge of a base or special
+faces containing $z$. In particular the faces at
+square edges inside $A$ and $C$, apart from $Q$, are
+monochromatic ordinary quadrilaterals. The small facet
+analysis in Lemma~\ref{lem:attachments} now applies:
+a cube with two base edges opposite $Q$ has a mixed
+side square, and a ten-vertex facet with both base
+intersections has a mixed side square in each
+admissible model. Thus $A,C$ are cubes each joining
+$Q$ to one square in a base. Along each square edge,
+the two-faces other than $Q$ form a path in its edge
+figure, with endpoints the ordinary faces in $A,C$.
+Colours alternate along the path: any consecutive
+pair lies in a pair facet or in a triple facet with
+its special face and an ordinary quadrilateral of the
+opposite colour. Consequently each square edge lies
+in an even number of facets if the cubes use the same
+base, or an odd number otherwise.
+
+At $z$ all facets are simple and contain just one of
+its two directions to $Q$. Its two-apex figure gives
+an alternating ordinary cycle, so the two edges to
+$Q$ are each in the same even number $\ell\geq4$ of
+facets. At a nonneighbour of $z$ on $Q$ there are
+only the two directions to $S$ on $Q$. Its figure
+is triangulated since $A,C$ are cubes and all its
+other facets are pair or triple facets. The
+two-apex path description implies that the two
+incident square edges lie in the same number of
+facets.
+
+\leavevmode\phantomsection\label{nt:d_s5}Let $d$ be the sum over the four square edges of
+the numbers of facets containing them. The count
+of all edge--facet incidences on $S$ is $d+2\ell$.
+The cubes $A,C$ contribute eight incidences and
+use two distinct ridges, so they save six. The
+$2t$ triple facets use at least one ridge each and
+contribute two incidences each. Every pair facet
+uses a ridge for its single incidence. Since there
+are at most fourteen ridges in the bases,
+\[
+             d+2\ell\leq20+2t .
+\]
+
+Suppose the cubes attach to opposite bases. Each
+square edge is in at least three facets. A square
+edge in a special face must be in at least five:
+an edge in exactly three facets has only $Q$ and the
+two ordinary faces in $A,C$. At the nonneighbour of
+$z$ in this special face, both square edges then
+lie in at least five facets by the equal-degree
+property. When $t=1$, this gives $d\geq16$ and
+$d+2\ell\geq24>22$. When $t=2$, the two special
+faces involve different nonneighbours of $z$, so
+at least three square edges lie in at least five
+facets. Then $d\geq18$ and $d+2\ell\geq26>24$.
+Hence $t=0$, and the inequality forces $d=12$,
+with each square edge in exactly three facets.
+
+\leavevmode\phantomsection\label{nt:p_s5}At a neighbour of $z$, let $p,q$ be its two
+directions on $Q$ in the vertex figure. The two
+cube facets give triangles on $p,q$ with distinct
+\leavevmode\phantomsection\label{nt:u12_s5}third vertices $u_1,u_2$, the corresponding
+directions to the bases. Both $p,q$ have degree
+three in the figure. Their remaining triangles
+are therefore on $p,u_1,u_2$ and on $q,u_1,u_2$.
+These four triangles form the entire boundary of
+the figure: each edge already lies in two
+triangles and the adjacency graph of the facets
+of a three-polytope is connected. The figure
+cannot then have a further vertex for the edge to
+$z$. This excludes opposite attachments.
+
+The cubes must thus attach to the same base $B$.
+All square edges are in at least four facets. The
+inequality forces $d=16$, $\ell=4$ and $t=2$.
+Let the two attachment squares in $B$ be the
+intersections of $A,C$ with $B$. They are disjoint
+because $A\cap C=Q$. A special face on a square
+edge occupies the middle of the three ordinary
+positions obtained by deleting $Q$ from the
+edge figure, since it is in neither cube. Its
+colour is therefore opposite that of $B$. Its
+two triple facets both use a ridge of $B$: this is
+the square opposite its three-vertex path in the
+cube case and the pentagonal base in the prism case.
+Hence four distinct triple facets at square edges
+use ridges of $B$.
+
+Any facet at a square edge other than $A,C$
+contains a base edge from one attachment square
+and avoids the other attachment square. Indeed,
+the two positions in the edge figure for these
+facets are next to different attachments, so each
+facet contains the ordinary two-face of just
+one attachment. If it met the base square of
+the other cube, its intersection with that cube
+would contain the edge of $Q$ and another vertex
+and hence the ordinary two-face in that cube,
+a contradiction. Any ridge of $B$ used by such
+a facet therefore meets one attachment square
+in an edge and avoids the other. It cannot be
+the attachment square itself because that
+ridge is already in a cube. If $B=G$, its
+two disjoint attachment squares leave no
+vertices for such a ridge. If $B=F$, they leave
+two vertices, which form an edge by the
+disjoint-square description in the proof of
+Lemma~\ref{lem:attachments}. Any ridge under
+consideration contains both vertices, since it
+meets the attachment square in an edge and has
+at least four vertices. At most two ridges
+contain their edge. Thus the four triple
+facets cannot all use a ridge in $B$.
+\end{proof}
+
+\begin{theorem}\label{thm:bound24}
+Every four-polytope with at most $23$ vertices and no
+triangular two-faces is Minkowski decomposable.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:atmost22} excludes at most $22$ vertices.
+At $23$ vertices Theorems~\ref{thm:23} and~\ref{thm:23-large}
+reduce an indecomposable polytope to a largest ten-vertex
+facet and a disjoint cube. Lemma~\ref{lem:23-five} gives
+four possible graphs on the five vertices outside those
+facets. Lemma~\ref{lem:23-no-bowtie} and
+Theorem~\ref{thm:23-no-five-cycle} exclude the two
+triangles and the five-cycle. In the complete bipartite
+graph a four-cycle is facial by
+Lemma~\ref{lem:23-five-refinements}. In the triangle
+with a four-cycle the four-cycle is facial by
+Lemma~\ref{lem:23-triangle-square-facial}. In either
+case the fifth vertex has two neighbours on that
+face, which Lemma~\ref{lem:23-square-extra} excludes.
+\end{proof}
+
+\section{Structural restrictions at twenty-four vertices}\label{sec:twentyfour}
+
+\begin{lemma}\label{lem:24-first-reduction}
+A cubical four-polytope on $24$ vertices is Minkowski
+decomposable. If an indecomposable four-polytope on $24$
+vertices has no triangular two-faces and its largest facet
+$F$ has at most twelve vertices, then for every disjoint
+facet $G$ the possible pairs of base vertex counts are
+$(10,8),(10,10),(11,8),(12,8)$.
+\end{lemma}
+\begin{proof}
+By the classification of Blind and Blind \cite[Theorem]{BB95},
+a cubical four-polytope on $24$ vertices is $1$-elementary:
+it has the boundary of two four-cubes pasted along a
+common facet. A cube facet opposite the common facet in
+either copy has exactly one leaving edge per vertex. Since
+there are sixteen vertices outside that facet, Shephard's
+criterion gives decomposability.
+
+Otherwise choose a largest facet $F$ and any disjoint
+facet $G$. The facet counts are eight, ten, eleven or
+twelve by Lemma~\ref{lem:nine}, and $F$ has at least ten
+vertices. If the bases cover the vertex set, the same
+criterion and Lemma~\ref{lem:local} give decomposability.
+A remaining set of one or two vertices would permit a
+facet meeting it in one vertex, contrary to
+Lemma~\ref{lem:singleton}. A set of three is excluded by
+Lemma~\ref{lem:three-remainder}. Thus the two base counts
+sum to at most twenty, giving the four pairs.
+\end{proof}
+
+\begin{lemma}\label{lem:12-small-cycles}
+In a triangle-free three-polytope on at most twelve vertices
+every induced five-cycle is facial. An induced nonfacial
+four-cycle is possible only on twelve vertices. It then
+separates two square annuli, each capped by a square, with
+the three squares linked consecutively by matchings.
+Every vertex outside a proper face has at most one neighbour
+in that face.
+\end{lemma}
+\begin{proof}
+For an induced nonfacial cycle of length four or five, each
+of the two disks in the boundary sphere has at least one
+interior vertex. The notation $t,b,e_D$ is as in
+Lemma~\ref{lem:four-cycles}. Three-connectivity gives $b\geq3$.
+\leavevmode\phantomsection\label{nt:j_s6}For a boundary of length $j$, Euler's formula and the face
+length bound give $e_D\leq2t+\lfloor 3j/2\rfloor-2$.
+For $j=4,5$ this is $e_D\leq2t+j$. Hence
+$3t\leq2(e_D-j)-b\leq4t-b$. In case $t=3$, equality
+would require three edges on the interior vertices, contrary
+to Lemma~\ref{lem:three-cycles}. Thus $t\geq4$ on either side,
+excluding $j=5$.
+
+For $j=4$ equality in the vertex bound gives $t=4$ on
+each side. The interior graph has at most four edges by
+the absence of three-cycles. Its degree sum in the
+three-polytope requires $b\geq 12-2\cdot4=4$.
+The bounds $e_D-j\leq 8$ and
+$2(e_D-j)-b\geq12$ give $b\leq4$, so there are exactly
+four interior edges. They form a square and every interior
+vertex has one edge to the boundary. The interior square
+bounds the face on its side away from the boundary since
+there are no other vertices in the disk. Every face of
+the disk has length four, by equality in the Euler bound.
+The spokes from the interior square to the boundary
+therefore occur in order, with the region between each
+consecutive pair of spokes a square. Indeed the annulus
+has those two cycles and the spokes as its entire graph,
+so the boundary arc between consecutive spokes has one
+edge by the face length. The four arcs exhaust the boundary,
+so the spokes form a matching.
+
+Any polygonal face has at most six vertices. By the disjoint
+face theorem it has at most eight; size eight would cover
+the polytope with an unequal disjoint face, excluded by
+Lemma~\ref{lem:local}. Size seven with at most twelve
+vertices yields either such an unequal covering pair or
+two disjoint polygonal faces leaving just one vertex, excluded
+by the two-polygon part of Lemma~\ref{lem:singleton}.
+An outside vertex cannot have two neighbours in a face of
+dimension zero or one by Lemma~\ref{lem:three-cycles}.
+Nor can its neighbours lie at distance two around the
+boundary of a polygonal face. The two-edge boundary path
+and the two edges to the outside vertex would give an
+induced four-cycle, which is neither facial by face
+intersection nor the middle square of the three-square
+graph just described: every face there meets the middle
+square in at most an edge. Adjacent neighbours on the
+face give a three-cycle. The only remaining possibility
+is two opposite neighbours in a hexagonal face. No
+third neighbour is possible since it has distance one
+or two from one of the pair. The outside vertex and a
+three-edge path in the hexagon would then give an induced
+five-cycle. It cannot be facial by face intersection.
+\end{proof}
+
+\begin{theorem}\label{thm:24-large-reduction}
+If a triangle-free four-polytope on $24$ vertices is
+Minkowski indecomposable, its largest facet has at most
+twelve vertices.
+\end{theorem}
+\begin{proof}
+Take a largest facet $F$ and a disjoint facet $G$. By the
+cube bound $F$ has at most sixteen vertices. Suppose it
+has at least thirteen. A polygonal face of $F$ has at most
+$|F|_0-5$ vertices by the disjoint face and matching
+arguments of Lemma~\ref{lem:pair}. In fact the bound is
+$|F|_0-6$: a face of size $|F|_0-5$, together with a disjoint
+polygonal face of size at least four, gives either unequal
+covering faces or two polygons leaving one vertex, which
+are excluded by Lemmas~\ref{lem:local} and
+\ref{lem:singleton}.
+
+The two bases leave at most three vertices outside them.
+If none are left, Lemma~\ref{lem:local} and Shephard's
+criterion give decomposability. If there are one or two,
+a facet $H$ meets the remainder in exactly one vertex.
+By Lemma~\ref{lem:singleton}, one of its base intersections
+is an edge and $H$ has at least thirteen vertices.
+If $G$ is a cube, $|F|_0\leq15$ in the nonempty case.
+The other intersection has at most nine vertices when
+it lies in $F$, and at most four when it lies in $G$.
+Hence $|H|_0\leq1+2+9=12$. If $G$ is not a cube,
+it has at least ten vertices, so in the nonempty case
+the base sizes must be thirteen and ten. The polygon
+bound for ten-vertex facets gives at most five vertices
+in their polygonal faces. Neither base can supply the
+ten vertices required in addition to an edge and a
+singleton. Thus one or two vertices cannot be left.
+In the case of three remaining vertices the base sizes
+are thirteen and eight, which Lemma~\ref{lem:three-remainder}
+excludes.
+\end{proof}
+
+\begin{lemma}\label{lem:24-four-cycle}
+If disjoint facets with vertex counts $(12,8)$ or $(10,10)$
+in a triangle-free four-polytope on $24$ vertices leave four
+vertices outside their union and all facets have at most
+twelve vertices, the four remaining vertices induce a
+four-cycle. If they lie in a common facet and the cycle
+is not a two-face, that facet has twelve vertices and is
+the three-square polytope of Lemma~\ref{lem:12-small-cycles}.
+Its intersections with the two bases are the two cap squares.
+\end{lemma}
+\begin{proof}
+No facet meets the remainder in a singleton by
+Lemma~\ref{lem:singleton}. Each remainder vertex has at
+most one neighbour per base intersection in a facet
+containing it, by Lemma~\ref{lem:12-small-cycles}. It has
+at least one remainder neighbour in each such facet by
+minimum degree three in that facet. Choosing a facet
+avoiding its putative unique remainder neighbour shows that
+the induced remainder graph has minimum degree two.
+
+The two bases have at most sixteen ridges altogether by
+Euler's formula. If the remainder graph is complete, no
+facet contains three of its vertices by
+Lemma~\ref{lem:three-cycles}. Each edge then contributes at
+least three distinct facets, each using a base ridge by
+Lemma~\ref{lem:pair}. The resulting eighteen ridges exceed
+sixteen. Suppose the graph is complete minus one edge.
+No facet contains all four vertices. At each tip, meaning
+one of the two vertices of degree two in the remainder,
+every incident facet contains exactly one remainder edge
+at the tip, since the two remainder neighbours of a tip
+are adjacent. The tip is simple in that facet since it
+has at most one neighbour in each base intersection.
+The two-apex figure argument of Lemma~\ref{lem:three-remainder}
+applies at each tip, so its four edges have at least four
+facets each. The edge not incident to either tip has at
+least three. There are at least nineteen edge--facet
+incidences.
+
+A facet with a remainder pair accounts for one incidence
+and uses at least one base ridge. A facet with a remainder
+triple contains both tips and one other remainder vertex,
+accounting for two incidences. If it has at least eleven
+vertices it uses two base ridges: if one base intersection
+has at most two vertices the total is at most
+$3+2+5=10$ for bases of sizes $(10,10)$ or $3+2+6=11$
+for $(12,8)$. In the latter equality case the facet would
+have eleven vertices and a hexagonal face, contrary to
+Lemma~\ref{lem:11-graphs}. A facet on eight vertices with
+a triple has a square and a vertex as base intersections;
+the triple is in the square opposite the square base.
+A ten-vertex facet with a triple has a pentagon and an
+edge as intersections: a hexagon and a vertex are
+impossible by Lemma~\ref{lem:small-facets}. This facet
+is a pentagonal prism and the triple lies in the opposite
+pentagon. Thus the only facets that can account for two
+incidences with one base ridge have a two-face through the
+two nonadjacent tips. There is at most one such two-face,
+and it lies in two facets. This forces at least seventeen
+base ridges, a contradiction.
+
+The minimum-degree condition therefore leaves the four-cycle.
+If it lies in a common facet but is not facial, the
+three-square description follows from
+Lemma~\ref{lem:12-small-cycles}. Deleting the middle square
+in that facet leaves two disjoint connected components, each
+a square. Each base intersection is connected and therefore
+lies in one component. The two intersections cover the
+eight vertices of the two components, so they are the cap
+squares.
+\end{proof}
+
+\begin{lemma}\label{lem:24-equal-bases}
+Suppose a triangle-free four-polytope on $24$ vertices has
+largest facet size ten and disjoint ten-vertex facets $F,G$.
+The four vertices outside the two facets form a quadrilateral
+two-face. The two facets through that face are cubes, one
+with a square ridge in each of $F,G$. The four remaining
+vertices are simple in the four-polytope.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:24-four-cycle} the four vertices outside the
+bases induce a four-cycle. If any facet contains all four, the
+cycle is facial by Lemma~\ref{lem:four-cycles}. Suppose no facet
+contains all four. The triple sections have the types described
+in Lemma~\ref{lem:24-four-cycle}: a cube with a square and a
+vertex as base sections, or a pentagonal prism with a pentagon
+and an edge as base sections. Either base can now supply the
+pentagon. At the centre of a triple the remaining direction
+has the colour opposite that of the special face containing
+the triple. The extra vertices are simple in each triple facet.
+Every pair facet has the monochromatic ordinary faces of
+Lemma~\ref{lem:pair}. Consequently the apex-link argument
+of Lemma~\ref{lem:square} gives a common even edge-figure
+size $\ell\geq4$, and the two-face colours alternate.
+For $t$ special two-faces there are at most $2t$ triple
+facets; their two remainder edges account for the difference
+between edge--facet incidences and facets. As before $t\leq2$,
+since opposite centres would give special faces sharing two
+nonadjacent vertices. There are at most sixteen base ridges,
+so $4\ell-2t\leq16$ and $\ell=4$.
+
+If $t\geq1$, two special faces when present have the same
+colour: they are nonconsecutive in the edge figure of their
+common edge. The cover and band construction of
+Lemma~\ref{lem:square} uses just the two sheets, the special
+faces of one colour, and the absence of three-cycles in a base.
+All these properties hold here. Its short-walk contradiction
+or embedded projective plane rules out $t\geq1$.
+
+If $t=0$, all sixteen facets meeting the remainder contain
+just a pair of its vertices, so each must use one base ridge
+and all sixteen available base ridges must be used. Choose a
+base colour. The ordinary faces of this colour define a
+two-sheeted cover of the four-cycle. The outer walks in the
+base are nonreversing by the ordinary-face intersection
+argument of Lemma~\ref{lem:square}. If the cover is connected,
+a repeated vertex in the outer eight-step walk must occur
+exactly four steps apart, since a smaller separation gives a
+loop, reversal or three-cycle in one of the two closed
+subwalks. Positions four steps apart lie over the same core
+vertex in different sheets, and their two directions to the
+base are distinct by the apex links. This excludes repetition.
+The resulting simple cycle again caps the M\"obius band in
+the base and gives an embedded projective plane. If the cover
+is disconnected, an outer walk on either sheet is a simple
+four-cycle, hence a square face of the base by
+Lemma~\ref{lem:four-cycles}. No facet meeting the remainder in
+a pair uses this square as a base ridge: if it did, the
+ordinary face on a cycle edge adjacent to its remainder edge
+would share that square's edge and a vertex outside the base
+with the facet, forcing the facet to contain a third remainder
+vertex. This contradicts the use of all base ridges. Thus the
+four-cycle on the remainder is a two-face.
+
+Along each remainder edge the two-faces other than the
+remainder square form a path in the edge figure. Consecutive
+two-faces in that path belong to a pair facet. Thus all these
+two-faces are monochromatic quadrilaterals with alternating
+colours along the path. In a facet through the remainder
+square there is at most one nonsimple vertex of the square:
+this follows from the three models of Lemma~\ref{lem:small-facets},
+since a square in the wheel incidence model contains exactly
+one nonsimple vertex. At the other vertices simplicity gives
+the same colour on the two side faces of that facet. Therefore
+all four side faces have the same colour. Any nonsimple
+vertex of the remainder square in the facet would have
+degree four there with two consecutive directions, in its
+vertex figure within the facet, to neighbours in the same
+base. This gives a triangular two-face and is impossible.
+The four side faces of that facet join the remainder square
+to a square in its base by the nonreversing walk argument.
+The outer square is facial by Lemma~\ref{lem:four-cycles}.
+At each of the eight vertices the three known faces there
+form a triangle in its polygonal figure in the facet. This
+accounts for the whole figure. The eight vertices then form
+a connected component of the facet graph, and the facet is
+a cube.
+
+As in Lemma~\ref{lem:attachments}, each edge of the remainder
+square has a common number $k$ of intervening facets besides
+the two cubes. It satisfies $1\leq k$ and $4k+2\leq16$, and is
+even for attachments to the same base and odd for opposite
+bases. Ordinary sequences in either base join the square to
+square faces by the four-step walk argument. A second
+sequence in a base with a cube attachment gives a square
+disjoint from the square of that attachment. A pair facet
+cannot use a whole sequence square, and if it omits the
+ordinary side face of an attachment cube at its remainder
+edge, it avoids the entire square of that attachment.
+
+In a ten-vertex base with two disjoint square faces, there
+is at most one ridge meeting a specified one of the squares
+in an edge, avoiding the other and different from the
+specified square. For the pentagonal prism the two squares
+are side squares on disjoint pairs of consecutive columns.
+There is one remaining column, and only one side square can
+join that column to the specified square. A pentagon meets
+both squares. In the wheel incidence model take the disjoint
+squares to be $U_0,W_1$ in the notation of
+Lemma~\ref{lem:attachments}. Any such ridge uses both
+remaining vertices $r_3,t_2$; their two incident squares
+$U_3,W_2$ reach opposite squares. This gives the same bound.
+
+If the cubes use the same base, then $k=2$. Of the eight
+intervening facets, at most four can use a ridge in the other
+base, one for each edge of the sole sequence square there.
+At most two can use a ridge in the base of the two cubes,
+by the preceding bound with either attachment square as the
+specified square. This is impossible. If the cubes use
+opposite bases and $k=3$, the middle facet over each edge of
+the remainder square avoids both attachment squares. In each
+base it can use at most one of the eligible ridges over the
+entire square, by applying the same bound to the interior
+sequence square there. This gives two available ridges for
+four middle facets, again impossible. Hence the two cubes
+attach to opposite bases and $k=1$. In the vertex figure
+each pair of apices has just two ordinary neighbours in its
+common path, giving a tetrahedron as in
+Lemma~\ref{lem:attachments}. All four vertices of the
+remainder square are therefore simple.
+\end{proof}
+
+\begin{lemma}\label{lem:12-triple}
+Let a triangle-free three-polytope on twelve vertices have
+disjoint pentagonal and square faces, with the remaining three
+vertices inducing a \leavevmode\phantomsection\label{nt:abc_s6}path with centre $b$ and endpoints $a,c$. Call the two specified faces
+the bases and colour their vertices by base. Every two-face
+containing a path edge is monochromatic on its base vertices.
+A two-face through exactly one path edge is a square, and a
+two-face through both is a square or a pentagon. The endpoints
+of the path are simple. At the centre there is either a
+triangle as vertex figure with a face through both path
+edges, or a quadrilateral figure with the path directions
+opposite and the two base directions of different colours.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:12-small-cycles} an endpoint of the path
+has at most one neighbour in each base. Minimum degree three
+makes both endpoints simple with one neighbour of each colour.
+\leavevmode\phantomsection\label{nt:Uac_s6}For each endpoint write $U_a$ or $U_c$ for the face through it
+avoiding $b$. These faces are distinct: if such a face
+contained both endpoints and omitted $b$, then $b$ would
+have two neighbours in that face, contrary to
+Lemma~\ref{lem:12-small-cycles}.
+Each such face has its two neighbours of the endpoint in
+different bases. If both neighbours are simple, the path along
+the face away from the endpoint needs an additional vertex
+in each base, so the face has length at least five. If the
+face is a square, one of its immediate base neighbours has
+an edge to the other base. This neighbour is nonsimple,
+since it also has two base edges and one path-vertex neighbour.
+In a face through a path edge, if the two immediate base neighbours
+are in the same base, their joining edge is the intersection with that
+base and closes the face. Thus a mixed face through either one or both
+path edges has differently coloured immediate base neighbours.
+
+Let $\xi$ be the degree excess over three. It is even since
+the number of vertices is twelve. Since one base is a
+pentagon, the Euler excess identity of
+Lemma~\ref{lem:singleton} gives $\xi=0$ or $\xi=2$.
+The face-length excess outside the two bases is $3-\xi$.
+For $\xi=0$, the faces $U_a,U_c$ use at least two of the
+three available units of excess. A face containing just one
+path edge whose base neighbours along the face have different
+colours would need at least six vertices: each simple
+neighbour requires another vertex of its own base before the
+boundary crosses. A face through both path edges with base
+vertices of different colours would likewise need at least
+seven vertices. In both cases the remaining excess of at most
+one is insufficient.
+
+Now suppose $\xi=2$, so there is just one additional pentagon
+and all other nonbase faces are squares. If a square through
+$[a,b]$ avoiding $c$ is mixed, its two neighbours coming off
+the path edge both use a crossing edge, hence they are the
+only nonsimple vertices and each has degree four.
+Neither can be a neighbour of $c$: the neighbour of $b$
+would give a graph triangle, and the neighbour of $a$ already
+has its four edges. Thus $U_c$ has length at least five and
+$U_a$ must be a square. To be a square it must use an immediate
+crossing edge from the same nonsimple neighbour of $a$ used by
+the mixed face, since the other neighbour of $a$ is simple.
+This crossing edge is unique by the degree bound, so $U_a$
+and the mixed face share two consecutive edges, impossible.
+The argument with $a,c$ interchanged excludes a mixed square
+on $[b,c]$.
+
+If a pentagon through $[a,b]$ avoiding $c$ is mixed,
+$U_a$ and $U_c$ are both squares. In each choose the immediate
+base neighbour of the endpoint using a crossing edge.
+If the two chosen vertices coincide, their common vertex has
+degree at least five and thus is the sole nonsimple vertex.
+It has exactly one crossing edge. If the two vertices are
+distinct, they are the only nonsimple vertices, each of
+degree four with one crossing edge. In either case none of
+these chosen vertices can be adjacent to $b$, since a chosen
+vertex already reaches an endpoint. A mixed pentagon on the
+edge $[a,b]$ must have a crossing edge incident to an immediate
+base neighbour of one endpoint of the edge, because its three
+base vertices are split between two bases. That neighbour must
+be the chosen neighbour of $a$: none of the nonsimple vertices
+is adjacent to $b$, and a distinct chosen neighbour of $c$
+cannot also reach $a$ with degree only four. The crossing edge
+is therefore the one used in $U_a$, so again the two faces
+share two consecutive edges. The same reasoning applies at
+$[b,c]$.
+
+A mixed face through both path edges must be a pentagon.
+It uses one immediate neighbour of each endpoint, in opposite
+bases, with a crossing edge between them. These two base
+vertices consume the full degree excess. They are distinct
+and each has degree four. The face $U_a$ is a square and
+must use the same crossing edge at the nonsimple neighbour
+of $a$, which again makes the two faces share consecutive
+edges. This excludes all mixed faces through path edges.
+
+A monochromatic ordinary face is a square by intersection
+with its base, since it uses one edge from the path and the
+other two neighbours form its edge in the base. The face
+through both path edges, when present, has length at most
+five by the excess bounds just used. The centre has at
+most one neighbour per base, so its degree is three or four.
+If its degree is three, its figure is a triangle and the
+special face uses both path edges. If its degree is four,
+consecutive path directions in the figure would give a
+special face and the two ordinary faces on either side.
+At the simple endpoints the ordinary colours are both
+opposite the special colour, but in the figure at $b$ these
+two faces would use the two distinct base colours. This
+is impossible. Thus the path directions are opposite in
+the quadrilateral figure.
+\end{proof}
+
+\begin{lemma}\label{lem:24-twelve-bases}
+Let $F,G$ be disjoint facets of sizes twelve and eight in a
+triangle-free four-polytope on $24$ vertices with no facet
+larger than twelve. If the four remaining vertices do not
+form a quadrilateral two-face, then there is a unique facet
+containing all four. This facet has twelve vertices, with
+the four remaining vertices forming its middle square and
+its two cap squares in $F,G$. Every edge of the remainder
+belongs to exactly four facets, and no two-face contains
+three remainder vertices.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:24-four-cycle} the remainder graph is a
+four-cycle, and any facet through all four has the stated
+three-square description. Two such facets cannot coexist,
+since their intersection would be a proper face containing
+all four, whereas no face of the three-square facet
+contains its middle square except the facet itself.
+
+No facet meets the remainder in one vertex. For a facet
+meeting it in three vertices, the remainder graph in that
+facet is an induced three-vertex path. The intersection
+sizes are $(4,1)$ or $(1,4)$ in the cube, $(5,2)$ in
+the ten-vertex prism and $(4,4)$ in an eleven-vertex
+facet, as in Lemma~\ref{lem:11-remainder}. A twelve-vertex
+facet has sizes $(5,4)$, since there are nine base vertices,
+the cube contributes at most four, there are no
+three-vertex faces and the other base has no polygon
+larger than six. Its ordinary and special faces are
+as in Lemma~\ref{lem:12-triple}. In the simple-centre case
+its two ordinary face colours are opposite the special
+colour by simplicity at the endpoints. The other triple
+sections obey the same colour and figure descriptions by
+Lemmas~\ref{lem:square} and \ref{lem:11-triple-local}.
+At a vertex of a four-vertex section the figure in that
+facet is a quadrilateral with opposite path directions
+and opposite ordinary directions of distinct colours.
+
+The apex-link argument of Lemma~\ref{lem:11-remainder-face}
+now applies: at each remainder vertex the ordinary
+directions form the common path or cycle in the apex links.
+The two apex degrees are equal, even and at least four.
+Four-cycle edges have one common edge-figure size $\ell$,
+and the colours alternate around each edge. There are at
+most two special faces, with adjacent centres if there
+are two. Their colours are the same, since a facet containing
+both would contain all four remainder vertices and none of
+its two-faces contains three of them.
+
+\leavevmode\phantomsection\label{nt:th_s6}Write $t$ for the number of special faces and $h$ for the
+number of four-vertex sections, so $t\leq2$ and $h\leq1$.
+Each such section contributes four edge incidences and
+uses two base ridges. A nonspecial triple accounts for
+two incidences and uses two base ridges. Only the at most
+$2t$ facets through special faces can contribute one
+additional incidence over their use of ridges. Pair
+facets use at least one ridge for their one incidence.
+The count $4\ell-2t-2h\leq16$ forces $\ell=4$.
+When $t>0$, the cover in the common colour of the special
+faces gives the short-walk or projective-plane contradiction
+of Lemma~\ref{lem:square}. It applies because ordinary
+figure directions pair along both apex links, the two
+special faces cannot occupy consecutive positions along
+their shared edge, and the bases have no three-cycles.
+Hence $t=0$.
+
+If $h=0$, the ridge count now uses all sixteen available
+ridges. Use the cover in the cube base colour. A connected
+cover again gives a simple eight-step outer walk and a
+projective plane: positions four apart in the walk lie on
+distinct directions at the same core vertex, as in
+Lemma~\ref{lem:24-equal-bases}. If it is disconnected a
+sheet gives a square face of the cube. No facet meeting
+the remainder can use this sequence square as a base
+ridge, even if it meets the remainder in a triple:
+a facet containing the square and a remainder vertex also
+contains the two ordinary faces of the sequence there
+by face intersection, hence both its cycle neighbours.
+Repeating at those neighbours forces all four vertices,
+which would contradict $h=0$. This is inconsistent with
+use of all base ridges. Therefore $h=1$.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item What is the exact value of $m = n_4(\{2,3\})$ in the interval $24 \leq m \leq 35$? In particular, does there exist a Minkowski-indecomposable triangle-free four-polytope on $24$ vertices, or can the lower bound be raised further?
+\item Can the structural restrictions at $24$ vertices in \cref{sec:twentyfour} be completed to rule out the remaining disjoint-facet base pairs $(10,8)$, $(10,10)$, $(11,8)$, and $(12,8)$, or to construct an explicit $24$-vertex indecomposable example?
+\item What are sharp lower and upper bounds on the minimum vertex count $n_d(\{2,\dots,d-1\})$ of a Minkowski-indecomposable $d$-polytope whose proper faces of dimension at least two are all decomposable for $d \geq 5$?
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is required for the proofs. The source files and the compiled paper are at \url{https://github.com/yspennstate/vertex-lower-bound-indecomposable-four-polytopes}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work made use of the Math Brain research memory system~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which Problem~1.10 of~\cite{PV} was taken, and directed the work of the agents. Results known before this work are Smilansky's decomposability theorem for triangle-free three-polytopes~\cite{Smilansky}, Shephard's decomposability criterion~\cite{Shephard} as formulated in Pineda-Villavicencio, Ugon, and Yost~\cite{PVUY}, the disjoint-facet and minimal-cube theorems of Blind and Blind~\cite{BB90,BlindReport}, the small cubical four-polytope classification of Blind and Blind~\cite{BB95}, the $35$-vertex upper-bound polytope $\mathsf{R}_4$ and support-number criterion of Pineda-Villavicencio~\cite{PV}, Folkerts's cubical construction~\cite{Folkerts}, the companion $\{3\}$-admissibility construction~\cite{ShmaloThree}, and integral Alexander duality~\cite{Hatcher}, as cited; the lower bound $m \geq 24$ in \cref{thm:main}, \cref{thm:atmost22}, and \cref{thm:bound24}, and the $24$-vertex structural restrictions in \cref{sec:twentyfour} are new. Over a hundred AI agents across OpenAI Codex, Claude (Anthropic), and Gemini (Google) developed proofs and prepared manuscripts in this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. For the present paper an OpenAI Codex agent developed the lower-bound reductions, support-rank estimates, projective-plane obstructions, and $24$-vertex structural analysis; a second OpenAI Codex agent independently audited the proofs line by line, supplied the $15$-vertex $K_{2,3}$ argument in \cref{lem:three-cycles}, and independently verified the small-model case enumerations; and Gemini (Google) prepared the manuscript and verified the citations. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[BB90]{BB90}
+G.~Blind and R.~Blind, \emph{Convex polytopes without triangular faces}, Israel J.\ Math.\ 71 (1990), no.~2, 129--134. \url{https://doi.org/10.1007/BF02811879}.
+
+\bibitem[Bli90]{BlindReport}
+R.~Blind, \emph{Convex polytopes without triangular 2-faces}, in \emph{Konvexgeometrie}, Tagungsbericht 31/1990 (July 22--28, 1990), Mathematisches Forschungsinstitut Oberwolfach, p.~4, Theorems~1--2. \url{https://doi.org/10.14760/TB-1990-31}.
+
+\bibitem[BB95]{BB95}
+G.~Blind and R.~Blind, \emph{The cubical $d$-polytopes with fewer than $2^{d+1}$ vertices}, Discrete Comput.\ Geom.\ 13 (1995), 321--345. \url{https://doi.org/10.1007/BF02574048}.
+
+\bibitem[Fol26]{Folkerts}
+C.~Folkerts, \emph{Indecomposable cubical polytopes}, November 2026. \url{https://doi.org/10.5281/zenodo.24366713}.
+
+\bibitem[Hat02]{Hatcher}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem[PV26]{PV}
+G.~Pineda-Villavicencio, \emph{Indecomposable polytopes with decomposable faces}, arXiv:2612.14887, 2026. \url{https://arxiv.org/abs/2612.14887}.
+
+\bibitem[PVUY19]{PVUY}
+G.~Pineda-Villavicencio, J.~Ugon, and D.~Yost, \emph{Lower bound theorems for general polytopes}, European J.\ Combin.\ 79 (2019), 27--45. \url{https://doi.org/10.1016/j.ejc.2018.12.003}.
+
+\bibitem[She63]{Shephard}
+G.~C.~Shephard, \emph{Decomposable convex polyhedra}, Mathematika 10 (1963), no.~2, 89--95. \url{https://doi.org/10.1112/S0025579300003995}.
+
+\bibitem[Shm26]{ShmaloThree}
+Y.~Shmalo, \emph{Indecomposable polytopes whose decomposable faces are exactly the three-faces}, December 2026. \url{https://doi.org/10.5281/zenodo.25158596}.
+
+\bibitem[Smi86]{SmilanskyFacets}
+Z.~Smilansky, \emph{An indecomposable polytope all of whose facets are decomposable}, Mathematika 33 (1986), no.~2, 192--196. \url{https://doi.org/10.1112/S0025579300011189}.
+
+\bibitem[Smi87]{Smilansky}
+Z.~Smilansky, \emph{Decomposability of polytopes and polyhedra}, Geom.\ Dedicata 24 (1987), 29--49. \url{https://doi.org/10.1007/BF00159746}.
+
+\bibitem[MB1]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: public description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$m, n_4$ & Minimum vertex count $m=n_4(\{2,3\})$ of an indecomposable triangle-free four-polytope & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[nt:m_s1]{p.~\pageref*{nt:m_s1}}} \\
+$n_d(S), d, S$ & Minimum vertex count $n_d(S)$ of an indecomposable $d$-polytope with decomposable face-dimension set $S$ (also $d\geq 5$ in Open Problems) & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:ndS_s1]{p.~\pageref*{nt:ndS_s1}}} \\
+$\mathsf{R}_4, \mathbb{R}^5, x, x_i, i, j$ & Upper-bound four-polytope $\mathsf{R}_4\subset\mathbb{R}^5$, point $x$, coordinates $x_i$, indices $i,j$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:r4_s1]{p.~\pageref*{nt:r4_s1}}} \\
+$P, F, G, a$ & Triangle-free four-polytope $P$, disjoint facets $F,G$, and vertex $a\in F$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:local}, \mbox{\hyperref[lem:local]{p.~\pageref*{lem:local}}} \\
+$Q, k$ & Three-dimensional vertex figure $Q$ at $v$ and its vertex count $k$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:one}, \mbox{\hyperref[nt:one_s2]{p.~\pageref*{nt:one_s2}}} \\
+$N$ & Total number of vertices of $P$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:one}, \mbox{\hyperref[nt:N_s2]{p.~\pageref*{nt:N_s2}}} \\
+$n, e$ & Numbers of vertices $n$ and edges $e$ of a three-polytope & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:nine}, \mbox{\hyperref[nt:ne_s2]{p.~\pageref*{nt:ne_s2}}} \\
+$t, b, e_D$ & Disk interior vertices $t$, boundary-joining edges $b$, and total disk edges $e_D$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-cycles}, \mbox{\hyperref[nt:disk_s2]{p.~\pageref*{nt:disk_s2}}} \\
+$K_{2,3}$ & Complete bipartite graph on $2+3$ vertices inside a five-vertex disk & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-cycles}, \mbox{\hyperref[nt:k23_s2]{p.~\pageref*{nt:k23_s2}}} \\
+$r, s, \xi$ & Base polygon vertex counts $r,s$ and total degree excess $\xi=2e-3n$ in $H$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:singleton}, \mbox{\hyperref[nt:rsxi_s2]{p.~\pageref*{nt:rsxi_s2}}} \\
+$H, v, w$ & Facet $H$ meeting the remainder and its extra vertices $v,w$ outside $F\cup G$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:pair}, \mbox{\hyperref[nt:Hvw_s2]{p.~\pageref*{nt:Hvw_s2}}} \\
+$|H|_0$ & Number of vertices of the facet $H$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:pair}, \mbox{\hyperref[nt:k0_s2]{p.~\pageref*{nt:k0_s2}}} \\
+$[v,w]$ & Closed edge joining vertices $v$ and $w$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:pair}, \mbox{\hyperref[nt:edge_s2]{p.~\pageref*{nt:edge_s2}}} \\
+$S$ & Set of remainder vertices outside $F\cup G$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-remainder}, \mbox{\hyperref[nt:S_s2]{p.~\pageref*{nt:S_s2}}} \\
+$\ell$ & Common even cycle length in the edge figures along $S$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-remainder}, \mbox{\hyperref[nt:ell_s2]{p.~\pageref*{nt:ell_s2}}} \\
+$\partial P, S^3, \mathbb{Z}$ & Boundary $\partial P$, three-sphere $S^3$, and ring of integers $\mathbb{Z}$ & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-remainder}, \mbox{\hyperref[nt:s3_s2]{p.~\pageref*{nt:s3_s2}}} \\
+$\mathbb{Z}/2\mathbb{Z}$ & Cyclic group of order two (cohomology of embedded projective plane) & \mbox{\cref{sec:prelim}} & Lem.~\ref*{lem:three-remainder}, \mbox{\hyperref[nt:z2_s2]{p.~\pageref*{nt:z2_s2}}} \\
+$B$ & Base facet whose colour is used for the selected faces in the cover & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:square}, \mbox{\hyperref[nt:B_s3]{p.~\pageref*{nt:B_s3}}} \\
+$t$ & Number of special faces around the remainder cycle (also in Secs.~4--6) & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:square}, \mbox{\hyperref[nt:t_s3]{p.~\pageref*{nt:t_s3}}} \\
+$A, C$ & The two facets incident with the quadrilateral two-face on $S$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:attachments}, \mbox{\hyperref[nt:AC_s3]{p.~\pageref*{nt:AC_s3}}} \\
+$k$ & Common number of further facets per edge of $S$ beyond the two main facets & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:attachments}, \mbox{\hyperref[nt:k_s3]{p.~\pageref*{nt:k_s3}}} \\
+$u, w, r_i, t_i, r_{i+1}$ & Wheel hub $u$, outer region $w$, rim vertices $r_i,r_{i+1}$, and triangles $t_i$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:attachments}, \mbox{\hyperref[nt:wheel_s3]{p.~\pageref*{nt:wheel_s3}}} \\
+$U_i, W_i$, $U_0, U_3$, $W_1, W_2$ & Wheel square faces $U_i,W_i$ ($i\bmod 4$) and concrete squares $U_0,U_3,W_1,W_2$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:attachments}, \mbox{\hyperref[nt:wheel_s3]{p.~\pageref*{nt:wheel_s3}}} \\
+$r_3, t_2$ & Concrete rim vertex $r_3$ and region $t_2$ in the disjoint-square edge $[r_3,t_2]$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:attachments}, \mbox{\hyperref[nt:wheel_s3]{p.~\pageref*{nt:wheel_s3}}} \\
+$M, T, L_0, L_1$ & Cube squares $M,T$ in $G$ and attachment squares $L_0,L_1$ in $F$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:exterior}, \mbox{\hyperref[nt:ext_s3]{p.~\pageref*{nt:ext_s3}}} \\
+$q, D_v$ & Total facet count $q$ of $P$ and normal-dependency space $D_v$ at vertex $v$ & \mbox{\cref{sec:atmost22}} & Lem.~\ref*{lem:support}, \mbox{\hyperref[nt:sup_s3]{p.~\pageref*{nt:sup_s3}}} \\
+$a$ & Number of vertices in $L_0\cap L_1$ in the equality-case rank bound & \mbox{\cref{sec:atmost22}} & Thm.~\ref*{thm:atmost22}, \mbox{\hyperref[nt:a_s3]{p.~\pageref*{nt:a_s3}}} \\
+$c$ & Third vertex of a remainder path $a,b,c$ in the eleven-vertex analysis & \mbox{\cref{sec:twentythree-eleven}} & Lem.~\ref*{lem:11-triple-local}, \mbox{\hyperref[nt:c_s4]{p.~\pageref*{nt:c_s4}}} \\
+$z$ & Base neighbour of the middle vertex $b$ in a mixed pentagon & \mbox{\cref{sec:twentythree-eleven}} & Lem.~\ref*{lem:11-triple-local}, \mbox{\hyperref[nt:z_s4]{p.~\pageref*{nt:z_s4}}} \\
+$k, K_{2,k}$ & Number of ordinary vertices $k$ and embedded $K_{2,k}$ in a vertex figure & \mbox{\cref{sec:twentythree-eleven}} & Lem.~\ref*{lem:11-remainder-face}, \mbox{\hyperref[nt:k2k_s4]{p.~\pageref*{nt:k2k_s4}}} \\
+$v$ & Unique common nonsimple vertex of the attachment squares $L_0,L_1$ in $F$ & \mbox{\cref{sec:twentythree-eleven}} & Thm.~\ref*{thm:23-large}, \mbox{\hyperref[nt:v_s4]{p.~\pageref*{nt:v_s4}}} \\
+$U_0, r_0, r_1, r_2, t_0, t_1, t_3$ & Reference square $U_0$ and remaining wheel vertices in the $23$-vertex case & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-five}, \mbox{\hyperref[nt:U0_s5]{p.~\pageref*{nt:U0_s5}}} \\
+$e_S$ & Number of edges in the graph induced by the five-vertex remainder $S$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-five}, \mbox{\hyperref[nt:eS_s5]{p.~\pageref*{nt:eS_s5}}} \\
+$h$ & Fifth remainder vertex (adjacent to the square/path or shared by two triangles) & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-five}, \mbox{\hyperref[nt:h_s5]{p.~\pageref*{nt:h_s5}}} \\
+$a, b, d$ & Path vertices of the induced four-vertex path $a,b,c,d$ in $S$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-five}, \mbox{\hyperref[nt:abd_s5]{p.~\pageref*{nt:abd_s5}}} \\
+$e$ & Fifth remainder vertex in the missing-edge triple $[a,b],[b,c],[d,e]$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-five}, \mbox{\hyperref[nt:e_s5]{p.~\pageref*{nt:e_s5}}} \\
+$H$ & Cube facet on the four tips in the two-triangle remainder & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-no-bowtie}, \mbox{\hyperref[nt:H_s5]{p.~\pageref*{nt:H_s5}}} \\
+$Q, b$ & Pentagonal two-face $Q$ on four cycle vertices and its fifth vertex $b$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-cycle-no-pentagon}, \mbox{\hyperref[nt:Qb_s5]{p.~\pageref*{nt:Qb_s5}}} \\
+$v$ & Fifth vertex of the remainder $S$ outside the pentagonal two-face $Q$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-cycle-no-pentagon}, \mbox{\hyperref[nt:v_s5]{p.~\pageref*{nt:v_s5}}} \\
+$012F, \ldots$ & Face words encoding path vertices $0,1,2,3$ and base letters $F,G$ & \mbox{\cref{sec:twentythree-ten}} & Thm.~\ref*{thm:23-no-five-cycle}, \mbox{\hyperref[nt:words_s5]{p.~\pageref*{nt:words_s5}}} \\
+$|K|_0, K$ & Vertex count $|K|_0$ of a face $K$ in the path-section table & \mbox{\cref{sec:twentythree-ten}} & Thm.~\ref*{thm:23-no-five-cycle}, \mbox{\hyperref[nt:K0_s5]{p.~\pageref*{nt:K0_s5}}} \\
+$j$ & Number of four-vertex sections of the five-cycle & \mbox{\cref{sec:twentythree-ten}} & Thm.~\ref*{thm:23-no-five-cycle}, \mbox{\hyperref[nt:j_s5]{p.~\pageref*{nt:j_s5}}} \\
+$x, y, z$ & Vertices of the four-cycle $x,a,b,y$ and triangle $x,y,z$ in $S$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-triangle-square-facial}, \mbox{\hyperref[nt:y_s5]{p.~\pageref*{nt:y_s5}}} \\
+$Q, z$ & Quadrilateral two-face $Q\subset S$ and fifth vertex $z\in S$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-square-extra}, \mbox{\hyperref[nt:Qz_s5]{p.~\pageref*{nt:Qz_s5}}} \\
+$d$ & Sum over the four square edges of incident facet counts & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-square-extra}, \mbox{\hyperref[nt:d_s5]{p.~\pageref*{nt:d_s5}}} \\
+$p, q$ & Vertex-figure directions on $Q$ at a neighbour of $z$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-square-extra}, \mbox{\hyperref[nt:p_s5]{p.~\pageref*{nt:p_s5}}} \\
+$u_1, u_2$ & Third vertices of the triangles from the two cubes $A,C$ at a neighbour of $z$ & \mbox{\cref{sec:twentythree-ten}} & Lem.~\ref*{lem:23-square-extra}, \mbox{\hyperref[nt:u12_s5]{p.~\pageref*{nt:u12_s5}}} \\
+$j$ & Boundary length of an induced nonfacial cycle in a three-polytope & \mbox{\cref{sec:twentyfour}} & Lem.~\ref*{lem:12-small-cycles}, \mbox{\hyperref[nt:j_s6]{p.~\pageref*{nt:j_s6}}} \\
+$a, b, c$ & Vertices of the three-vertex remainder path with centre $b$ and endpoints $a,c$ & \mbox{\cref{sec:twentyfour}} & Lem.~\ref*{lem:12-triple}, \mbox{\hyperref[nt:abc_s6]{p.~\pageref*{nt:abc_s6}}} \\
+$U_a, U_c$ & Two-faces through endpoints avoiding $b$ in the twelve-vertex triple analysis & \mbox{\cref{sec:twentyfour}} & Lem.~\ref*{lem:12-triple}, \mbox{\hyperref[nt:Uac_s6]{p.~\pageref*{nt:Uac_s6}}} \\
+$t, h$ & Counts of special faces $t$ and four-vertex sections $h$ at $(12,8)$ & \mbox{\cref{sec:twentyfour}} & Lem.~\ref*{lem:24-twelve-bases}, \mbox{\hyperref[nt:th_s6]{p.~\pageref*{nt:th_s6}}} \\
+\end{longtable}
+\end{document}
